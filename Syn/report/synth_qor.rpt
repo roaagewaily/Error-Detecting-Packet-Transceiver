@@ -1,0 +1,69 @@
+ 
+****************************************
+Report : qor
+Design : Transceiver
+Version: G-2012.06-SP2
+Date   : Tue Nov 13 11:57:49 2018
+****************************************
+
+
+  Timing Path Group 'clk'
+  -----------------------------------
+  Levels of Logic:               9.00
+  Critical Path Length:          0.54
+  Critical Path Slack:           0.01
+  Critical Path Clk Period:      0.80
+  Total Negative Slack:          0.00
+  No. of Violating Paths:        0.00
+  Worst Hold Violation:          0.00
+  Total Hold Violation:          0.00
+  No. of Hold Violations:        0.00
+  -----------------------------------
+
+
+  Cell Count
+  -----------------------------------
+  Hierarchical Cell Count:          9
+  Hierarchical Port Count:        183
+  Leaf Cell Count:                168
+  Buf/Inv Cell Count:              16
+  CT Buf/Inv Cell Count:            0
+  Combinational Cell Count:       141
+  Sequential Cell Count:           27
+  Macro Count:                      0
+  -----------------------------------
+
+
+  Area
+  -----------------------------------
+  Combinational Area:      171.569998
+  Noncombinational Area:   143.640005
+  Buf/Inv Area:              8.778000
+  Net Area:                  0.000000
+  -----------------------------------
+  Cell Area:               315.210002
+  Design Area:             315.210002
+
+
+  Design Rules
+  -----------------------------------
+  Total Number of Nets:           213
+  Nets With Violations:             1
+  Max Trans Violations:             0
+  Max Cap Violations:               0
+  Max Fanout Violations:            1
+  -----------------------------------
+
+
+  Hostname: localhost.localdomain
+
+  Compile CPU Statistics
+  -----------------------------------------
+  Resource Sharing:                    0.09
+  Logic Optimization:                  0.41
+  Mapping Optimization:                0.77
+  -----------------------------------------
+  Overall Compile Time:                3.38
+  Overall Compile Wall Clock Time:     7.69
+
+1
