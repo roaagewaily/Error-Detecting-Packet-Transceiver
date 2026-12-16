@@ -10,7 +10,7 @@ sh mkdir -p work
 define_design_lib work -path ./work
 
 
-analyze -library work -format sverilog ../rtl/${design}.v
+analyze -library work -format sverilog "/home/ahesham/Desktop/Project/RTL/${design}.v"
 
 elaborate $design -lib work
 current_design 
