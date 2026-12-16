@@ -16,32 +16,44 @@ elaborate $design -lib work
 current_design 
 check_design
 
-create_clock -name clk -period 4 -waveform {0 2} [get_ports clk]
-set_input_delay -max 2 -clock [get_clocks clk] [remove_from_collection [all_inputs] [get_ports clk]]
-set_output_delay -max 2 -clock [get_clocks clk] [all_outputs]
-set_clock_uncertainty 0.35 [get_clocks]
-set_max_area 0
+#create_clock -name clk -period 4 -waveform {0 2} [get_ports clk]
+#set_input_delay -max 2 -clock [get_clocks clk] [remove_from_collection [all_inputs] [get_ports clk]]
+#set_output_delay -max 2 -clock [get_clocks clk] [all_outputs]
+#set_clock_uncertainty 0.35 [get_clocks]
+#set_max_area 0
+
 report_clock
 check_timing 
 
 report_lib NangateOpenCellLibrary_ss0p95vn40c
 report_design
 
+source ../cons/cons.tcl
+
+
 #source ./cons/cons.tcl
+
+
 link
 compile -map_effort medium
 #compile -gate_clock -map_effort medium
 
-report_area > ./report/synth_area.rpt
-report_cell > ./report/synth_cells.rpt
-report_qor  > ./report/synth_qor.rpt
-report_resources > ./report/synth_resources.rpt
-report_timing -max_paths 10 > ./report/synth_timing.rpt 
-report_timing -delay_type min > ./report/synth_timing_hold.rpt
+sh rm -rf ../report
+sh mkdir -p ../report
+
+sh rm -rf ../output
+sh mkdir -p ../output
+
+report_area > ../report/synth_area.rpt
+report_cell > ../report/synth_cells.rpt
+report_qor  > ../report/synth_qor.rpt
+report_resources > ../report/synth_resources.rpt
+report_timing -max_paths 10 > ../report/synth_timing.rpt 
+report_timing -delay_type min > ../report/synth_timing_hold.rpt
 report_power
-#report_clock_gating > ./report/synth_clk_gating.rpt
+#report_clock_gating > ../report/synth_clk_gating.rpt
  
-write_sdc  output/${design}.sdc 
+write_sdc  ../output/${design}.sdc 
 
 define_name_rules  no_case -case_insensitive
 change_names -rule no_case -hierarchy
@@ -49,9 +61,9 @@ change_names -rule verilog -hierarchy
 set verilogout_no_tri	 true
 set verilogout_equation  false
 
-write -hierarchy -format verilog -output output/${design}.v 
-write -f ddc -hierarchy -output output/${design}.ddc   
-write_sdf output/${design}.sdf
+write -hierarchy -format verilog -output ../output/${design}.v 
+write -f ddc -hierarchy -output ../output/${design}.ddc   
+write_sdf ../output/${design}.sdf
 
 #gui_start
 #exit
