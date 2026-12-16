@@ -1,10 +1,10 @@
-`include "Tx_wrapper.v"
+`include "parity_gen.v"
+`include "parity_checker.v"
 `include "Tx_fsm.v"
 `include "Tx_framing.v"
-`include "Rx_wrapper.v"
+`include "Tx_wrapper.v"
 `include "Rx_fsm.sv"
-`include "parity_checker.v"
-`include "parity_gen.v"
+`include "Rx_wrapper.v"
 
 
 module Transceiver(
