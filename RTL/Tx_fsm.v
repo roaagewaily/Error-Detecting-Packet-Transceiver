@@ -2,7 +2,6 @@ module Tx_fsm(
    input clk,
    input rst_n,
    input Tx_start,
-   input [10:0] Tx_data,
    output Tx_busy,
    output [1:0] frame_sel,
    output get_data

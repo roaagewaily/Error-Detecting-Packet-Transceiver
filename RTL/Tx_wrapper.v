@@ -15,7 +15,6 @@ Tx_fsm fsm (.clk(clk),
             .Tx_start(Tx_start),
             .Tx_busy(Tx_busy), 
             .frame_sel(frame_sel), 
-            .Tx_data(Tx_data), 
             .get_data(get_data));
 
 Tx_framing framing (.clk(clk), 

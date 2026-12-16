@@ -15,7 +15,13 @@ module Rx_wrapper(
         .parity(Rx_parity)
     );
 
-    assign parity_match = ((Rx_parity^Rx_link_in[3:0]) == 4'b0)?  1'b1 : 1'b0;
+    // assign parity_match = ((Rx_parity^Rx_link_in[3:0]) == 4'b0)?  1'b1 : 1'b0;
+
+    parity_checker syndrome_check (
+        .data_1(Rx_parity),
+        .data_2(Rx_link_in[3:0]),
+        .match(parity_match)
+    );
 
     Rx_fsm Rx_fsm (
     .clk(clk),
