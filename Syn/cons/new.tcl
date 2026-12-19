@@ -120,3 +120,40 @@ write_sdf ../output/${design}.sdf
 #gui_start
 #exit
 
+
+
+set design Transceiver
+set_app_var search_path "/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM"
+set_app_var link_library "* NangateOpenCellLibrary_ss0p95vn40c.db"
+set_app_var target_library "NangateOpenCellLibrary_ss0p95vn40c.db"
+
+sh rm -rf work
+sh mkdir -p work
+define_design_lib work -path ./work
+
+analyze -library work -format sverilog "/home/ahesham/Desktop/ASIC_project/Error-Detecting-Packet-Transceiver/RTL/${design}.v"
+elaborate $design -library work
+current_design $design
+link
+check_design
+
+source ../cons/cons.tcl
+
+# Step 1: Baseline compile
+compile_ultra
+
+# Step 2: Optional incremental tightening (keep only if WNS/DRC stay clean)
+foreach period {0.65 0.55} {
+    create_clock -name clk -period $period -waveform [list 0 [expr {$period / 2.0}]] [get_ports clk]
+    set non_clk_inputs [remove_from_collection [all_inputs] [get_ports {clk rst_n}]]
+    set_input_delay  -max [expr {$period * 0.25}] -clock [get_clocks clk] $non_clk_inputs
+    set_output_delay -max [expr {$period * 0.25}] -clock [get_clocks clk] [all_outputs]
+    compile_ultra -incremental
+}
+
+# Do NOT follow with `compile -map_effort medium`
+report_qor > ../report/synth_qor.rpt
+report_timing -max_paths 10 > ../report/synth_timing.rpt
+report_timing -delay_type min > ../report/synth_timing_hold.rpt
+report_power > ../report/synth_power.rpt
+report_constraint -all_violators > ../report/synth_violations.rpt
