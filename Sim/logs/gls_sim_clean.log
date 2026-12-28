@@ -1,0 +1,95 @@
+vsim -lib work_gls -voptargs=+acc -sdfmax /transceiver_tb/dut=GLS/Transceiver.sdf transceiver_tb
+# End time: 20:00:31 on Dec 28,2026, Elapsed time: 1:57:19
+# Errors: 0, Warnings: 66
+# vsim -lib work_gls -voptargs="+acc" -sdfmax "/transceiver_tb/dut=GLS/Transceiver.sdf" transceiver_tb 
+# Start time: 20:00:31 on Dec 28,2026
+# ** Note: (vsim-8009) Loading existing optimized design _opt
+# Loading sv_std.std
+# Loading work.transceiver_tb(fast)
+# Loading work.Transceiver(fast)
+# Loading work.DFFR_X1(fast)
+# Loading work.DFFS_X1(fast)
+# Loading work.XOR2_X1(fast)
+# Loading work.XNOR2_X1(fast)
+# Loading work.NAND2_X1(fast)
+# Loading work.AND2_X1(fast)
+# Loading work.INV_X1(fast)
+# Loading work.NOR2_X1(fast)
+# Loading work.NAND4_X1(fast)
+# Loading work.NOR4_X1(fast)
+# Loading work.OAI21_X1(fast)
+# Loading work.AOI21_X1(fast)
+# Loading work.AOI22_X1(fast)
+# Loading work.OAI22_X1(fast)
+# Loading work.AOI221_X1(fast)
+# Loading work.OAI211_X1(fast)
+# Loading work.NOR3_X1(fast)
+# Loading work.AOI211_X1(fast)
+# Loading work.MUX2_X1(fast)
+# Loading instances from GLS/Transceiver.sdf
+# Loading timing data from GLS/Transceiver.sdf
+# ** Warning: (vsim-3448) GLS/Transceiver.sdf(1675): Timing check limit can not be negative. Setting negative check constraint (-64 ps) to zero.
+# ** Warning: (vsim-8756) Instance 'transceiver_tb.dut.Rx_dut_Rx_fsm_Rx_data_reg_3_' - Negative timing check limits detected in simulation with cells modeled without delayed copies of data or reference signals.
+#    Time: 0 ps  Iteration: 0  Instance: /transceiver_tb File: GLS/NangateOpenCellLibrary.v Line: 1738
+# ** Warning: (vsim-3448) GLS/Transceiver.sdf(1701): Timing check limit can not be negative. Setting negative check constraint (-64 ps) to zero.
+# ** Warning: (vsim-3448) GLS/Transceiver.sdf(1727): Timing check limit can not be negative. Setting negative check constraint (-64 ps) to zero.
+# ** Warning: (vsim-3448) GLS/Transceiver.sdf(1753): Timing check limit can not be negative. Setting negative check constraint (-64 ps) to zero.
+# ** Warning: (vsim-3448) GLS/Transceiver.sdf(1779): Timing check limit can not be negative. Setting negative check constraint (-64 ps) to zero.
+# ** Warning: (vsim-3448) GLS/Transceiver.sdf(1805): Timing check limit can not be negative. Setting negative check constraint (-64 ps) to zero.
+# ** Warning: (vsim-3448) GLS/Transceiver.sdf(1831): Timing check limit can not be negative. Setting negative check constraint (-64 ps) to zero.
+# ** Warning: (vsim-3448) GLS/Transceiver.sdf(1857): Timing check limit can not be negative. Setting negative check constraint (-64 ps) to zero.
+# ** Warning: (vsim-3448) GLS/Transceiver.sdf(1883): Timing check limit can not be negative. Setting negative check constraint (-64 ps) to zero.
+# ** Warning: (vsim-3448) GLS/Transceiver.sdf(1909): Timing check limit can not be negative. Setting negative check constraint (-64 ps) to zero.
+# ** Warning: (vsim-3448) GLS/Transceiver.sdf(1935): Timing check limit can not be negative. Setting negative check constraint (-64 ps) to zero.
+# ** Warning: (vsim-3448) GLS/Transceiver.sdf(1961): Timing check limit can not be negative. Setting negative check constraint (-64 ps) to zero.
+# ** Warning: (vsim-3448) GLS/Transceiver.sdf(1987): Timing check limit can not be negative. Setting negative check constraint (-64 ps) to zero.
+# ** Warning: (vsim-3448) GLS/Transceiver.sdf(2013): Timing check limit can not be negative. Setting negative check constraint (-64 ps) to zero.
+# ** Warning: (vsim-3448) GLS/Transceiver.sdf(2039): Timing check limit can not be negative. Setting negative check constraint (-64 ps) to zero.
+# ** Warning: (vsim-3448) GLS/Transceiver.sdf(2065): Timing check limit can not be negative. Setting negative check constraint (-64 ps) to zero.
+# ** Warning: (vsim-3448) GLS/Transceiver.sdf(2091): Timing check limit can not be negative. Setting negative check constraint (-64 ps) to zero.
+# ** Warning: (vsim-3448) GLS/Transceiver.sdf(2117): Timing check limit can not be negative. Setting negative check constraint (-64 ps) to zero.
+# ** Warning: (vsim-3448) GLS/Transceiver.sdf(2143): Timing check limit can not be negative. Setting negative check constraint (-64 ps) to zero.
+# ** Warning: (vsim-3448) GLS/Transceiver.sdf(2169): Timing check limit can not be negative. Setting negative check constraint (-64 ps) to zero.
+# ** Warning: (vsim-3448) GLS/Transceiver.sdf(2195): Timing check limit can not be negative. Setting negative check constraint (-64 ps) to zero.
+# ** Warning: (vsim-3448) GLS/Transceiver.sdf(2221): Timing check limit can not be negative. Setting negative check constraint (-64 ps) to zero.
+# ** Warning: (vsim-3448) GLS/Transceiver.sdf(2247): Timing check limit can not be negative. Setting negative check constraint (-64 ps) to zero.
+# ** Warning: (vsim-3448) GLS/Transceiver.sdf(2273): Timing check limit can not be negative. Setting negative check constraint (-64 ps) to zero.
+# ** Warning: (vsim-3448) GLS/Transceiver.sdf(2299): Timing check limit can not be negative. Setting negative check constraint (-64 ps) to zero.
+# ** Warning: (vsim-3448) GLS/Transceiver.sdf(2325): Timing check limit can not be negative. Setting negative check constraint (-60 ps) to zero.
+# ** Warning: (vsim-3448) GLS/Transceiver.sdf(2351): Timing check limit can not be negative. Setting negative check constraint (-64 ps) to zero.
+# ** Note: (vsim-3587) SDF Backannotation Successfully Completed.
+#    Time: 0 ps  Iteration: 0  Instance: /transceiver_tb File: RTL/Transceiver_tb.sv
+add wave /transceiver_tb/*
+run -all
+# === 20 test messages loaded from golden_vectors/ ===
+# 
+# ---------------- 1. TX ----------------
+#   1. TX : 20 passed, 0 failed
+# 
+# ---------------- 2a. RX correct ----------------
+#   2a. RX correct : 20 passed, 0 failed
+# 
+# ---------------- 2b. RX header_err ----------------
+#   2b. RX header_err : 20 passed, 0 failed
+# 
+# ---------------- 2c. RX data_err ----------------
+#   2c. RX data_err : 20 passed, 0 failed
+# 
+# ---------------- 2d. RX 2bit_err ----------------
+#   2d. RX 2bit_err : 20 passed, 0 failed
+# 
+# ---------------- 2e. RX data_eq_header ----------------
+#   2e. RX data_eq_header : 20 passed, 0 failed
+# 
+# ---------------- 3. loopback ----------------
+#   3. loopback : 20 passed, 0 failed
+# 
+# ==================================================
+#   TOTAL: 140 passed, 0 failed
+#   RESULT: ALL TESTS PASSED
+# ==================================================
+# ** Note: $finish    : RTL/Transceiver_tb.sv(290)
+#    Time: 13800 ns  Iteration: 1  Instance: /transceiver_tb
+# 1
+# Break in Module transceiver_tb at RTL/Transceiver_tb.sv line 290
+transcript file ""

@@ -50,10 +50,10 @@ for i = 1:N
 
     % ---- Variant 4: 2-bit error (random positions across both rows) ----
     v4  = Tx_out;
-    idx = randperm(numel(v4),2);
-    v4(idx) = ~v4(idx);
+    r   = randi(2);                    % 1 = header row, 2 = payload row
+    pos = randperm(n_cols,2);
+    v4(r,pos) = ~v4(r,pos);
     [d4,e4] = Rx(v4);
-
     % ---- Variant 5: data bits == header bits ----
     v5 = Tx_out;
     if size(v5,1) >= 2

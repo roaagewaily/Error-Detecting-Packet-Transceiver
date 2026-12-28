@@ -1,0 +1,69 @@
+vlog -sv +incdir+RTL RTL/Transceiver.v RTL/Transceiver_tb.sv
+# End time: 20:00:55 on Dec 28,2026, Elapsed time: 0:00:24
+# Errors: 0, Warnings: 28
+# QuestaSim-64 vlog 2021.1 Compiler 2021.01 Jan 19 2021
+# Start time: 20:00:55 on Dec 28,2026
+# vlog -reportprogress 300 -sv "+incdir+RTL" RTL/Transceiver.v RTL/Transceiver_tb.sv 
+# -- Compiling module parity_gen
+# -- Compiling module parity_checker
+# -- Compiling module Tx_fsm
+# -- Compiling module Tx_framing
+# -- Compiling module Tx_wrapper
+# -- Compiling package Transceiver_v_unit
+# -- Compiling module Rx_fsm
+# -- Compiling module Rx_wrapper
+# -- Compiling module Transceiver
+# -- Compiling module transceiver_tb
+# 
+# Top level modules:
+# 	transceiver_tb
+# End time: 20:00:56 on Dec 28,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+vsim -voptargs=+acc transceiver_tb
+# vsim -voptargs="+acc" transceiver_tb 
+# Start time: 20:00:56 on Dec 28,2026
+# ** Note: (vsim-8009) Loading existing optimized design _opt
+# Loading sv_std.std
+# Loading work.transceiver_tb(fast)
+# Loading work.Transceiver_v_unit(fast)
+# Loading work.Transceiver(fast)
+# Loading work.Tx_wrapper(fast)
+# Loading work.Tx_fsm(fast)
+# Loading work.Tx_framing(fast)
+# Loading work.parity_gen(fast)
+# Loading work.Rx_wrapper(fast)
+# Loading work.parity_checker(fast)
+# Loading work.Rx_fsm(fast)
+run -all
+# === 20 test messages loaded from golden_vectors/ ===
+# 
+# ---------------- 1. TX ----------------
+#   1. TX : 20 passed, 0 failed
+# 
+# ---------------- 2a. RX correct ----------------
+#   2a. RX correct : 20 passed, 0 failed
+# 
+# ---------------- 2b. RX header_err ----------------
+#   2b. RX header_err : 20 passed, 0 failed
+# 
+# ---------------- 2c. RX data_err ----------------
+#   2c. RX data_err : 20 passed, 0 failed
+# 
+# ---------------- 2d. RX 2bit_err ----------------
+#   2d. RX 2bit_err : 20 passed, 0 failed
+# 
+# ---------------- 2e. RX data_eq_header ----------------
+#   2e. RX data_eq_header : 20 passed, 0 failed
+# 
+# ---------------- 3. loopback ----------------
+#   3. loopback : 20 passed, 0 failed
+# 
+# ==================================================
+#   TOTAL: 140 passed, 0 failed
+#   RESULT: ALL TESTS PASSED
+# ==================================================
+# ** Note: $finish    : RTL/Transceiver_tb.sv(290)
+#    Time: 13800 ns  Iteration: 1  Instance: /transceiver_tb
+# 1
+# Break in Module transceiver_tb at RTL/Transceiver_tb.sv line 290
+transcript file ""
