@@ -1,0 +1,24 @@
+ 
+****************************************
+Report : clock_gating
+Design : Transceiver
+Version: G-2012.06-SP2
+Date   : Wed Nov 14 00:59:27 2018
+****************************************
+
+
+
+                             Clock Gating Summary
+          ------------------------------------------------------------
+          |    Number of Clock gating elements    |        1         |
+          |                                       |                  |
+          |    Number of Gated registers          |    11 (40.74%)   |
+          |                                       |                  |
+          |    Number of Ungated registers        |    16 (59.26%)   |
+          |                                       |                  |
+          |    Total number of registers          |       27         |
+          ------------------------------------------------------------
+
+
+
+1

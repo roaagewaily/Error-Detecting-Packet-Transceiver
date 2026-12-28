@@ -1,0 +1,334 @@
+ 
+****************************************
+Report : cell
+Design : Transceiver
+Version: G-2012.06-SP2
+Date   : Wed Nov 14 00:00:39 2018
+****************************************
+
+Attributes:
+    b - black box (unknown)
+    h - hierarchical
+    n - noncombinational
+    r - removable
+    u - contains unmapped logic
+
+Cell                      Reference       Library             Area  Attributes
+--------------------------------------------------------------------------------
+Rx_dut/Rx_fsm/Rx_data_reg[0]
+                          DFFR_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          5.320000  n
+Rx_dut/Rx_fsm/Rx_data_reg[1]
+                          DFFR_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          5.320000  n
+Rx_dut/Rx_fsm/Rx_data_reg[2]
+                          DFFR_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          5.320000  n
+Rx_dut/Rx_fsm/Rx_data_reg[3]
+                          DFFR_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          5.320000  n
+Rx_dut/Rx_fsm/Rx_data_reg[4]
+                          DFFR_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          5.320000  n
+Rx_dut/Rx_fsm/Rx_data_reg[5]
+                          DFFR_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          5.320000  n
+Rx_dut/Rx_fsm/Rx_data_reg[6]
+                          DFFR_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          5.320000  n
+Rx_dut/Rx_fsm/Rx_data_reg[7]
+                          DFFR_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          5.320000  n
+Rx_dut/Rx_fsm/Rx_data_reg[8]
+                          DFFR_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          5.320000  n
+Rx_dut/Rx_fsm/Rx_data_reg[9]
+                          DFFR_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          5.320000  n
+Rx_dut/Rx_fsm/Rx_data_reg[10]
+                          DFFR_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          5.320000  n
+Rx_dut/Rx_fsm/Rx_error_reg
+                          DFFR_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          5.320000  n
+Rx_dut/Rx_fsm/Rx_valid_reg
+                          DFFR_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          5.320000  n
+Rx_dut/Rx_fsm/cs_reg      DFFR_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          5.320000  n
+Tx_dut/framing/PAYLOAD_reg[0]
+                          DFFR_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          5.320000  n
+Tx_dut/framing/PAYLOAD_reg[1]
+                          DFFR_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          5.320000  n
+Tx_dut/framing/PAYLOAD_reg[2]
+                          DFFS_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          5.320000  n
+Tx_dut/framing/PAYLOAD_reg[3]
+                          DFFR_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          5.320000  n
+Tx_dut/framing/PAYLOAD_reg[4]
+                          DFFS_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          5.320000  n
+Tx_dut/framing/PAYLOAD_reg[5]
+                          DFFR_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          5.320000  n
+Tx_dut/framing/PAYLOAD_reg[6]
+                          DFFR_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          5.320000  n
+Tx_dut/framing/PAYLOAD_reg[7]
+                          DFFR_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          5.320000  n
+Tx_dut/framing/PAYLOAD_reg[8]
+                          DFFR_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          5.320000  n
+Tx_dut/framing/PAYLOAD_reg[9]
+                          DFFR_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          5.320000  n
+Tx_dut/framing/PAYLOAD_reg[10]
+                          DFFR_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          5.320000  n
+Tx_dut/fsm/cs_reg[0]      DFFR_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          5.320000  n
+Tx_dut/fsm/cs_reg[1]      DFFS_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          5.320000  n
+U106                      XNOR2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.596000  
+U107                      XOR2_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.596000  
+U108                      XOR2_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.596000  
+U109                      NOR2_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          0.798000  
+U110                      AOI21_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.064000  
+U111                      AND2_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.064000  
+U112                      AND2_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.064000  
+U113                      AND2_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.064000  
+U114                      AND2_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.064000  
+U115                      AND2_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.064000  
+U116                      AND2_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.064000  
+U117                      AND2_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.064000  
+U118                      AND2_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.064000  
+U119                      AND2_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.064000  
+U120                      AND2_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.064000  
+U121                      NAND2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          0.798000  
+U122                      INV_X1          NangateOpenCellLibrary_ss0p95vn40c
+                                                          0.532000  
+U123                      INV_X1          NangateOpenCellLibrary_ss0p95vn40c
+                                                          0.532000  
+U124                      BUF_X2          NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.064000  
+U125                      INV_X1          NangateOpenCellLibrary_ss0p95vn40c
+                                                          0.532000  
+U126                      XNOR2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.596000  
+U127                      INV_X1          NangateOpenCellLibrary_ss0p95vn40c
+                                                          0.532000  
+U128                      XNOR2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.596000  
+U129                      BUF_X1          NangateOpenCellLibrary_ss0p95vn40c
+                                                          0.798000  
+U130                      BUF_X1          NangateOpenCellLibrary_ss0p95vn40c
+                                                          0.798000  
+U131                      NAND4_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.330000  
+U132                      NAND2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          0.798000  
+U133                      NAND2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          0.798000  
+U134                      XNOR2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.596000  
+U135                      OR2_X1          NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.064000  
+U136                      XNOR2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.596000  
+U137                      XNOR2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.596000  
+U138                      XNOR2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.596000  
+U139                      XNOR2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.596000  
+U140                      XNOR2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.596000  
+U141                      XNOR2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.596000  
+U142                      XOR2_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.596000  
+U143                      NOR2_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          0.798000  
+U144                      XNOR2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.596000  
+U145                      XNOR2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.596000  
+U146                      XNOR2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.596000  
+U147                      XNOR2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.596000  
+U148                      NAND4_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.330000  
+U149                      XNOR2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.596000  
+U150                      XNOR2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.596000  
+U151                      XNOR2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.596000  
+U152                      XNOR2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.596000  
+U153                      XNOR2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.596000  
+U154                      OAI21_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.064000  
+U155                      XNOR2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.596000  
+U156                      XNOR2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.596000  
+U157                      NOR2_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          0.798000  
+U158                      NOR2_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          0.798000  
+U159                      AND2_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.064000  
+U160                      NAND2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          0.798000  
+U161                      NAND2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          0.798000  
+U162                      INV_X1          NangateOpenCellLibrary_ss0p95vn40c
+                                                          0.532000  
+U163                      XNOR2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.596000  
+U164                      INV_X1          NangateOpenCellLibrary_ss0p95vn40c
+                                                          0.532000  
+U165                      XNOR2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.596000  
+U166                      XNOR2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.596000  
+U167                      XNOR2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.596000  
+U168                      XNOR2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.596000  
+U169                      XNOR2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.596000  
+U170                      XNOR2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.596000  
+U171                      BUF_X1          NangateOpenCellLibrary_ss0p95vn40c
+                                                          0.798000  
+U172                      XNOR2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.596000  
+U173                      XOR2_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.596000  
+U174                      INV_X1          NangateOpenCellLibrary_ss0p95vn40c
+                                                          0.532000  
+U175                      NOR2_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          0.798000  
+U176                      NAND2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          0.798000  
+U177                      NAND4_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.330000  
+U178                      NOR4_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.330000  
+U179                      NAND4_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.330000  
+U180                      OAI21_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.064000  
+U181                      XOR2_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.596000  
+U182                      XNOR2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.596000  
+U183                      NOR2_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          0.798000  
+U184                      AOI21_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.064000  
+U185                      XNOR2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.596000  
+U186                      OAI21_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.064000  
+U187                      NOR2_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          0.798000  
+U188                      NOR4_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.330000  
+U189                      NOR4_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.330000  
+U190                      NAND4_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.330000  
+U191                      NOR4_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.330000  
+U192                      NOR2_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          0.798000  
+U193                      NAND2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          0.798000  
+U194                      OAI21_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.064000  
+U195                      OAI21_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.064000  
+U196                      OAI21_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.064000  
+U197                      OAI21_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.064000  
+U198                      OAI21_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.064000  
+U199                      XNOR2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.596000  
+U200                      OAI21_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.064000  
+U201                      OAI21_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.064000  
+U202                      OAI21_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.064000  
+U203                      INV_X1          NangateOpenCellLibrary_ss0p95vn40c
+                                                          0.532000  
+U204                      OAI21_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.064000  
+U205                      NOR2_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          0.798000  
+U206                      OAI21_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.064000  
+U207                      NOR2_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          0.798000  
+U208                      OAI21_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.064000  
+U209                      MUX2_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.862000  
+U210                      MUX2_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.862000  
+U211                      NAND2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          0.798000  
+U212                      OAI21_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.064000  
+U213                      MUX2_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.862000  
+U214                      MUX2_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.862000  
+U215                      NAND2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          0.798000  
+U216                      OAI21_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.064000  
+U217                      NAND2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          0.798000  
+U218                      OAI21_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.064000  
+U219                      MUX2_X1         NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.862000  
+U220                      NAND2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          0.798000  
+U221                      OAI21_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.064000  
+U222                      NAND2_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          0.798000  
+U223                      OAI21_X1        NangateOpenCellLibrary_ss0p95vn40c
+                                                          1.064000  
+--------------------------------------------------------------------------------
+Total 145 cells                                           284.354003
+1

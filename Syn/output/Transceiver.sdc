@@ -1,14 +1,14 @@
 ###################################################################
 
-# Created by write_sdc on Tue Nov 13 12:00:32 2018
+# Created by write_sdc on Wed Nov 14 01:31:28 2018
 
 ###################################################################
 set sdc_version 1.9
 
 set_units -time ns -resistance MOhm -capacitance fF -voltage V -current mA
-set_max_area 0
-set_max_fanout 16 [current_design]
 set_max_transition 0.15 [current_design]
+set_max_fanout 16 [current_design]
+set_max_area 0
 set_driving_cell -lib_cell BUF_X2 -pin Z [get_ports Tx_start]
 set_driving_cell -lib_cell BUF_X2 -pin Z [get_ports {Tx_data[10]}]
 set_driving_cell -lib_cell BUF_X2 -pin Z [get_ports {Tx_data[9]}]

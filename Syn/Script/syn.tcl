@@ -13,30 +13,19 @@ define_design_lib work -path ./work
 analyze -library work -format sverilog "/home/ahesham/Desktop/Project/RTL/${design}.v"
 
 elaborate $design -lib work
-current_design 
+current_design $design
+link
 check_design
-
-#create_clock -name clk -period 4 -waveform {0 2} [get_ports clk]
-#set_input_delay -max 2 -clock [get_clocks clk] [remove_from_collection [all_inputs] [get_ports clk]]
-#set_output_delay -max 2 -clock [get_clocks clk] [all_outputs]
-#set_clock_uncertainty 0.35 [get_clocks]
-#set_max_area 0
-
+source ../cons/cons.tcl
+check_timing
 report_clock
-check_timing 
+ 
 
-report_lib NangateOpenCellLibrary_ss0p95vn40c
+#report_lib NangateOpenCellLibrary_ss0p95vn40c
 report_design
 
-source ../cons/cons.tcl
-
-
-#source ./cons/cons.tcl
-
-
-link
-compile -map_effort medium
-#compile -gate_clock -map_effort medium
+compile_ultra
+#compile_ultra -gate_clock
 
 sh rm -rf ../report
 sh mkdir -p ../report
@@ -50,7 +39,10 @@ report_qor  > ../report/synth_qor.rpt
 report_resources > ../report/synth_resources.rpt
 report_timing -max_paths 10 > ../report/synth_timing.rpt 
 report_timing -delay_type min > ../report/synth_timing_hold.rpt
-report_power
+report_constraint -all_violators > ../report/synth_violations.rpt
+#report_timing -significant_digits 4 > ../report/synth_timing_4digit.rpt
+#report_power         > ../report/pwr_clk_gating.rpt
+report_power         > ../report/pwr_no_clk_gating.rpt
 #report_clock_gating > ../report/synth_clk_gating.rpt
  
 write_sdc  ../output/${design}.sdc 

@@ -1,0 +1,114 @@
+
+                            PrimeTime (R)
+           Version G-2012.06-SP2 for RHEL64 -- Aug 30, 2012
+                Copyright (c) 1988-2012 Synopsys, Inc.
+                         ALL RIGHTS RESERVED
+
+This program is proprietary and confidential information of Synopsys, Inc.
+and may be used and disclosed only as authorized in a license agreement
+controlling such use and disclosure.
+
+# Run from Project/run after synthesis :  pt_shell -f ../sta/pt.tcl | tee ../sta/pt.log
+set design       "Transceiver"
+Transceiver
+set netlist_file "../output/${design}.v"
+../output/Transceiver.v
+set cons_file    "../output/${design}.sdc"
+../output/Transceiver.sdc
+set LIB_PATH     "/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM"
+/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM
+set rpt          "../report/pt"
+../report/pt
+sh rm -rf $rpt
+sh mkdir -p $rpt
+# Every 3 elements: {Corner_Tag  DB_Filename  Operating_Condition}
+set corners {
+    SS_corner  NangateOpenCellLibrary_ss0p95vn40c.db  worst_low
+    TT_corner  NangateOpenCellLibrary_tt1p1v25c.db    typical
+    FF_corner  NangateOpenCellLibrary_ff1p25v0c.db    fast
+}
+
+    SS_corner  NangateOpenCellLibrary_ss0p95vn40c.db  worst_low
+    TT_corner  NangateOpenCellLibrary_tt1p1v25c.db    typical
+    FF_corner  NangateOpenCellLibrary_ff1p25v0c.db    fast
+
+set summary [open $rpt/summary.rpt w]
+file15
+puts $summary "Corner  Setup_WNS(ns)  Hold_WNS(ns)"
+foreach {tag db_file op_cond} $corners {
+    catch {remove_design -all}   ;# nothing is loaded on the first pass
+
+    set search_path [list . $LIB_PATH]
+    set link_path   [list * $db_file]
+
+    read_verilog $netlist_file
+    current_design $design
+    link_design
+
+    set_operating_conditions $op_cond
+    read_sdc $cons_file
+    update_timing
+
+    check_timing -verbose   > $rpt/${design}_${tag}_check_timing.rpt
+    report_analysis_coverage > $rpt/${design}_${tag}_coverage.rpt
+    report_timing -delay_type max -max_paths 10 > $rpt/${design}_${tag}_setup.rpt
+    report_timing -delay_type min -max_paths 10 > $rpt/${design}_${tag}_hold.rpt
+    report_constraint -all_violators > $rpt/${design}_${tag}_violations.rpt
+
+    set setup [get_attribute [get_timing_paths -delay_type max] slack]
+    set hold  [get_attribute [get_timing_paths -delay_type min] slack]
+    puts $summary "$tag  $setup  $hold"
+}
+Error: Nothing matched for designs: there are none loaded (SEL-005)
+Loading verilog file '/home/ahesham/PROJECT/syn/output/Transceiver.v'
+Loading db file '/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db'
+Linking design Transceiver...
+Information: 115 (85.82%) library cells are unused in library NangateOpenCellLibrary_ss0p95vn40c.....
+Information: total 115 library cells are unused.
+Design 'Transceiver' was successfully linked.
+
+Reading SDC version 1.9...
+Information: Loading library data due to accessing lib cells not linked in the current design. (LNK-041)
+Removing design 'Transceiver'...
+Loading verilog file '/home/ahesham/PROJECT/syn/output/Transceiver.v'
+Loading db file '/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_tt1p1v25c.db'
+Linking design Transceiver...
+Information: 115 (85.82%) library cells are unused in library NangateOpenCellLibrary_tt1p1v25c.....
+Information: total 115 library cells are unused.
+Design 'Transceiver' was successfully linked.
+
+Reading SDC version 1.9...
+Information: Loading library data due to accessing lib cells not linked in the current design. (LNK-041)
+Removing design 'Transceiver'...
+Loading verilog file '/home/ahesham/PROJECT/syn/output/Transceiver.v'
+Loading db file '/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ff1p25v0c.db'
+Linking design Transceiver...
+Information: 115 (85.82%) library cells are unused in library NangateOpenCellLibrary_ff1p25v0c.....
+Information: total 115 library cells are unused.
+Design 'Transceiver' was successfully linked.
+
+Reading SDC version 1.9...
+Information: Loading library data due to accessing lib cells not linked in the current design. (LNK-041)
+close $summary
+exit
+Information: Defining new variable 'setup'. (CMD-041)
+Information: Defining new variable 'rpt'. (CMD-041)
+Information: Defining new variable 'tag'. (CMD-041)
+Information: Defining new variable 'netlist_file'. (CMD-041)
+Information: Defining new variable 'corners'. (CMD-041)
+Information: Defining new variable 'db_file'. (CMD-041)
+Information: Defining new variable 'LIB_PATH'. (CMD-041)
+Information: Defining new variable 'cons_file'. (CMD-041)
+Information: Defining new variable 'design'. (CMD-041)
+Information: Defining new variable 'hold'. (CMD-041)
+Information: Defining new variable 'op_cond'. (CMD-041)
+Information: Defining new variable 'summary'. (CMD-041)
+
+Timing updates: 3 (0 implicit, 3 explicit) (0 incremental, 3 full)
+Noise updates: 0 (0 implicit, 0 explicit) (0 incremental, 0 full)
+Maximum memory usage for this session: 152.73 MB
+CPU usage for this session: 4 seconds 
+Elapsed time for this session: 10 seconds
+Diagnostics summary: 1 error, 15 informationals
+
+Thank you for using pt_shell!

@@ -1,0 +1,49 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay min
+        -max_paths 1
+Design : Transceiver
+Version: G-2012.06-SP2
+Date   : Wed Nov 14 00:57:05 2018
+****************************************
+
+Operating Conditions: worst_low   Library: NangateOpenCellLibrary_ss0p95vn40c
+Wire Load Model Mode: top
+
+  Startpoint: Rx_dut/Rx_fsm/cs_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: Rx_dut/Rx_fsm/Rx_data_reg[10]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  Transceiver        5K_hvratio_1_1        NangateOpenCellLibrary_ss0p95vn40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  Rx_dut/Rx_fsm/cs_reg/CK (DFFR_X1)                       0.00       0.00 r
+  Rx_dut/Rx_fsm/cs_reg/QN (DFFR_X1)                       0.09       0.09 r
+  U124/ZN (NOR2_X1)                                       0.03       0.12 f
+  Rx_dut/Rx_fsm/Rx_data_reg[10]/D (DFFR_X1)               0.01       0.12 f
+  data arrival time                                                  0.12
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.02       0.02
+  Rx_dut/Rx_fsm/Rx_data_reg[10]/CK (DFFR_X1)              0.00       0.02 r
+  library hold time                                       0.02       0.04
+  data required time                                                 0.04
+  --------------------------------------------------------------------------
+  data required time                                                 0.04
+  data arrival time                                                 -0.12
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.08
+
+
+1

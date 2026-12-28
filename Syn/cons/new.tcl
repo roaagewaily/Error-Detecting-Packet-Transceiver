@@ -158,6 +158,10 @@ report_timing -delay_type min > ../report/synth_timing_hold.rpt
 report_power > ../report/synth_power.rpt
 report_constraint -all_violators > ../report/synth_violations.rpt
 
+
+
+
+
 # =========================================================================
 # 1. Clock Definition & Protection (0.8 ns = 1.25 GHz)
 # =========================================================================

@@ -1,0 +1,377 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 10
+Design : Transceiver
+Version: G-2012.06-SP2
+Date   : Tue Nov 13 23:46:30 2018
+****************************************
+
+Operating Conditions: worst_low   Library: NangateOpenCellLibrary_ss0p95vn40c
+Wire Load Model Mode: top
+
+  Startpoint: Tx_dut/framing/PAYLOAD_reg[2]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: Tx_link_out[2]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  Transceiver        5K_hvratio_1_1        NangateOpenCellLibrary_ss0p95vn40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  Tx_dut/framing/PAYLOAD_reg[2]/CK (DFFS_X1)              0.00       0.00 r
+  Tx_dut/framing/PAYLOAD_reg[2]/Q (DFFS_X1)               0.11       0.11 f
+  U162/ZN (XNOR2_X1)                                      0.06       0.16 f
+  U179/ZN (XNOR2_X1)                                      0.05       0.22 f
+  U180/ZN (XNOR2_X1)                                      0.05       0.27 f
+  U219/ZN (OAI21_X1)                                      0.04       0.31 r
+  Tx_link_out[2] (out)                                    0.02       0.34 r
+  data arrival time                                                  0.34
+
+  clock clk (rise edge)                                   0.50       0.50
+  clock network delay (ideal)                             0.00       0.50
+  clock uncertainty                                      -0.04       0.46
+  output external delay                                  -0.12       0.34
+  data required time                                                 0.34
+  --------------------------------------------------------------------------
+  data required time                                                 0.34
+  data arrival time                                                 -0.34
+  --------------------------------------------------------------------------
+  slack (VIOLATED: increase significant digits)                      0.00
+
+
+  Startpoint: Tx_dut/framing/PAYLOAD_reg[10]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: Tx_link_out[3]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  Transceiver        5K_hvratio_1_1        NangateOpenCellLibrary_ss0p95vn40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  Tx_dut/framing/PAYLOAD_reg[10]/CK (DFFR_X1)             0.00       0.00 r
+  Tx_dut/framing/PAYLOAD_reg[10]/QN (DFFR_X1)             0.10       0.10 r
+  U115/ZN (XNOR2_X1)                                      0.06       0.16 r
+  U114/ZN (XNOR2_X1)                                      0.06       0.22 r
+  U113/ZN (XNOR2_X1)                                      0.06       0.28 r
+  U112/ZN (OAI21_X1)                                      0.03       0.31 f
+  Tx_link_out[3] (out)                                    0.02       0.33 f
+  data arrival time                                                  0.33
+
+  clock clk (rise edge)                                   0.50       0.50
+  clock network delay (ideal)                             0.00       0.50
+  clock uncertainty                                      -0.04       0.46
+  output external delay                                  -0.12       0.34
+  data required time                                                 0.34
+  --------------------------------------------------------------------------
+  data required time                                                 0.34
+  data arrival time                                                 -0.33
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: Tx_dut/framing/PAYLOAD_reg[8]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: Tx_link_out[1]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  Transceiver        5K_hvratio_1_1        NangateOpenCellLibrary_ss0p95vn40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  Tx_dut/framing/PAYLOAD_reg[8]/CK (DFFR_X1)              0.00       0.00 r
+  Tx_dut/framing/PAYLOAD_reg[8]/QN (DFFR_X1)              0.10       0.10 r
+  U120/ZN (XNOR2_X1)                                      0.06       0.16 r
+  U119/ZN (XNOR2_X1)                                      0.06       0.22 r
+  U173/ZN (XNOR2_X1)                                      0.06       0.28 r
+  U172/ZN (OAI21_X1)                                      0.03       0.31 f
+  Tx_link_out[1] (out)                                    0.02       0.33 f
+  data arrival time                                                  0.33
+
+  clock clk (rise edge)                                   0.50       0.50
+  clock network delay (ideal)                             0.00       0.50
+  clock uncertainty                                      -0.04       0.46
+  output external delay                                  -0.12       0.34
+  data required time                                                 0.34
+  --------------------------------------------------------------------------
+  data required time                                                 0.34
+  data arrival time                                                 -0.33
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: Tx_dut/framing/PAYLOAD_reg[3]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: Tx_link_out[0]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  Transceiver        5K_hvratio_1_1        NangateOpenCellLibrary_ss0p95vn40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  Tx_dut/framing/PAYLOAD_reg[3]/CK (DFFR_X1)              0.00       0.00 r
+  Tx_dut/framing/PAYLOAD_reg[3]/QN (DFFR_X1)              0.09       0.09 f
+  U171/ZN (XNOR2_X1)                                      0.06       0.16 f
+  U170/ZN (XNOR2_X1)                                      0.06       0.22 f
+  U169/ZN (XNOR2_X1)                                      0.05       0.27 f
+  U168/ZN (NOR2_X1)                                       0.04       0.31 r
+  Tx_link_out[0] (out)                                    0.02       0.33 r
+  data arrival time                                                  0.33
+
+  clock clk (rise edge)                                   0.50       0.50
+  clock network delay (ideal)                             0.00       0.50
+  clock uncertainty                                      -0.04       0.46
+  output external delay                                  -0.12       0.34
+  data required time                                                 0.34
+  --------------------------------------------------------------------------
+  data required time                                                 0.34
+  data arrival time                                                 -0.33
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: Rx_link_in[9]
+              (input port clocked by clk)
+  Endpoint: Rx_dut/Rx_fsm/Rx_error_reg
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  Transceiver        5K_hvratio_1_1        NangateOpenCellLibrary_ss0p95vn40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    0.12       0.12 f
+  Rx_link_in[9] (in)                                      0.01       0.13 f
+  U139/ZN (XNOR2_X1)                                      0.07       0.20 f
+  U209/ZN (XNOR2_X1)                                      0.06       0.26 f
+  U164/ZN (OR2_X1)                                        0.06       0.32 f
+  U176/ZN (AOI22_X1)                                      0.04       0.36 r
+  U175/ZN (NAND3_X1)                                      0.04       0.40 f
+  U142/ZN (NAND2_X1)                                      0.03       0.43 r
+  Rx_dut/Rx_fsm/Rx_error_reg/D (DFFS_X2)                  0.01       0.44 r
+  data arrival time                                                  0.44
+
+  clock clk (rise edge)                                   0.50       0.50
+  clock network delay (ideal)                             0.00       0.50
+  clock uncertainty                                      -0.04       0.46
+  Rx_dut/Rx_fsm/Rx_error_reg/CK (DFFS_X2)                 0.00       0.46 r
+  library setup time                                     -0.02       0.44
+  data required time                                                 0.44
+  --------------------------------------------------------------------------
+  data required time                                                 0.44
+  data arrival time                                                 -0.44
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: Rx_link_in[9]
+              (input port clocked by clk)
+  Endpoint: Rx_dut/Rx_fsm/Rx_valid_reg
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  Transceiver        5K_hvratio_1_1        NangateOpenCellLibrary_ss0p95vn40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    0.12       0.12 f
+  Rx_link_in[9] (in)                                      0.01       0.13 f
+  U139/ZN (XNOR2_X1)                                      0.07       0.20 f
+  U209/ZN (XNOR2_X1)                                      0.06       0.26 f
+  U164/ZN (OR2_X1)                                        0.06       0.32 f
+  U176/ZN (AOI22_X1)                                      0.04       0.36 r
+  U175/ZN (NAND3_X1)                                      0.04       0.40 f
+  U122/Z (BUF_X1)                                         0.04       0.44 f
+  Rx_dut/Rx_fsm/Rx_valid_reg/D (DFFS_X1)                  0.01       0.45 f
+  data arrival time                                                  0.45
+
+  clock clk (rise edge)                                   0.50       0.50
+  clock network delay (ideal)                             0.00       0.50
+  clock uncertainty                                      -0.04       0.46
+  Rx_dut/Rx_fsm/Rx_valid_reg/CK (DFFS_X1)                 0.00       0.46 r
+  library setup time                                     -0.01       0.45
+  data required time                                                 0.45
+  --------------------------------------------------------------------------
+  data required time                                                 0.45
+  data arrival time                                                 -0.45
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.01
+
+
+  Startpoint: Rx_link_in[9]
+              (input port clocked by clk)
+  Endpoint: Rx_dut/Rx_fsm/cs_reg
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  Transceiver        5K_hvratio_1_1        NangateOpenCellLibrary_ss0p95vn40c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  input external delay                     0.12       0.12 f
+  Rx_link_in[9] (in)                       0.01       0.13 f
+  U139/ZN (XNOR2_X1)                       0.07       0.20 f
+  U209/ZN (XNOR2_X1)                       0.06       0.26 f
+  U164/ZN (OR2_X1)                         0.06       0.32 f
+  U176/ZN (AOI22_X1)                       0.04       0.36 r
+  U161/ZN (AND3_X1)                        0.05       0.41 r
+  Rx_dut/Rx_fsm/cs_reg/D (DFFR_X1)         0.01       0.42 r
+  data arrival time                                   0.42
+
+  clock clk (rise edge)                    0.50       0.50
+  clock network delay (ideal)              0.00       0.50
+  clock uncertainty                       -0.04       0.46
+  Rx_dut/Rx_fsm/cs_reg/CK (DFFR_X1)        0.00       0.46 r
+  library setup time                      -0.02       0.44
+  data required time                                  0.44
+  -----------------------------------------------------------
+  data required time                                  0.44
+  data arrival time                                  -0.42
+  -----------------------------------------------------------
+  slack (MET)                                         0.02
+
+
+  Startpoint: Tx_dut/fsm/cs_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: Tx_link_out[7]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  Transceiver        5K_hvratio_1_1        NangateOpenCellLibrary_ss0p95vn40c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  Tx_dut/fsm/cs_reg[0]/CK (DFFR_X1)        0.00       0.00 r
+  Tx_dut/fsm/cs_reg[0]/QN (DFFR_X1)        0.09       0.09 r
+  U191/ZN (NAND2_X1)                       0.09       0.19 f
+  U224/ZN (OAI21_X1)                       0.08       0.27 r
+  Tx_link_out[7] (out)                     0.02       0.30 r
+  data arrival time                                   0.30
+
+  clock clk (rise edge)                    0.50       0.50
+  clock network delay (ideal)              0.00       0.50
+  clock uncertainty                       -0.04       0.46
+  output external delay                   -0.12       0.34
+  data required time                                  0.34
+  -----------------------------------------------------------
+  data required time                                  0.34
+  data arrival time                                  -0.30
+  -----------------------------------------------------------
+  slack (MET)                                         0.04
+
+
+  Startpoint: Tx_dut/fsm/cs_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: Tx_link_out[10]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  Transceiver        5K_hvratio_1_1        NangateOpenCellLibrary_ss0p95vn40c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  Tx_dut/fsm/cs_reg[0]/CK (DFFR_X1)        0.00       0.00 r
+  Tx_dut/fsm/cs_reg[0]/QN (DFFR_X1)        0.09       0.09 r
+  U191/ZN (NAND2_X1)                       0.09       0.19 f
+  U214/ZN (OAI21_X1)                       0.08       0.27 r
+  Tx_link_out[10] (out)                    0.02       0.30 r
+  data arrival time                                   0.30
+
+  clock clk (rise edge)                    0.50       0.50
+  clock network delay (ideal)              0.00       0.50
+  clock uncertainty                       -0.04       0.46
+  output external delay                   -0.12       0.34
+  data required time                                  0.34
+  -----------------------------------------------------------
+  data required time                                  0.34
+  data arrival time                                  -0.30
+  -----------------------------------------------------------
+  slack (MET)                                         0.04
+
+
+  Startpoint: Tx_dut/fsm/cs_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: Tx_link_out[11]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  Transceiver        5K_hvratio_1_1        NangateOpenCellLibrary_ss0p95vn40c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  Tx_dut/fsm/cs_reg[0]/CK (DFFR_X1)        0.00       0.00 r
+  Tx_dut/fsm/cs_reg[0]/QN (DFFR_X1)        0.09       0.09 r
+  U191/ZN (NAND2_X1)                       0.09       0.19 f
+  U215/ZN (OAI21_X1)                       0.08       0.27 r
+  Tx_link_out[11] (out)                    0.02       0.30 r
+  data arrival time                                   0.30
+
+  clock clk (rise edge)                    0.50       0.50
+  clock network delay (ideal)              0.00       0.50
+  clock uncertainty                       -0.04       0.46
+  output external delay                   -0.12       0.34
+  data required time                                  0.34
+  -----------------------------------------------------------
+  data required time                                  0.34
+  data arrival time                                  -0.30
+  -----------------------------------------------------------
+  slack (MET)                                         0.04
+
+
+1

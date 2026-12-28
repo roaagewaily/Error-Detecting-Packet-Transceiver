@@ -1,0 +1,213 @@
+
+                            Formality (R)
+                Version G-2012.06-SP2 -- Aug 23, 2012
+              Copyright (c) 1988-2018 by Synopsys, Inc.
+                         ALL RIGHTS RESERVED
+
+This program is proprietary and confidential information of Synopsys, Inc.
+and may be used and disclosed only as authorized in a license agreement
+controlling such use and disclosure.
+
+  ** Highlights of Formality 2012.06 **
+   - Faster runtime for RTL-to-gate verifications
+   - GUI enhancements: Loop Highlighting; Viewing Arbitrary Cones
+   - New UPF features: report_upf; load_upf into a black-box
+
+   * Please refer to the Formality Release Notes for details and additional enhancements
+
+
+Build: 2415091
+Hostname: localhost.localdomain (RHEL64)
+Current time: Tue Nov 13 02:09:23 2018
+
+Loading db file '/usr/synopsys/Formality/libraries/syn/gtech.db'
+# Run from Project/run after synthesis :  fm_shell -f ../fm/fm_run.tcl | tee ../fm/fm.log
+set design Transceiver
+Transceiver
+set LIB_PATH "/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM"
+/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM
+set SSLIB    "NangateOpenCellLibrary_ss0p95vn40c.db"
+NangateOpenCellLibrary_ss0p95vn40c.db
+set_app_var search_path $LIB_PATH
+/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM
+set synopsys_auto_setup true
+true
+set_svf "../output/${design}.svf"
+SVF set to '../output/Transceiver.svf'.
+1
+read_db -technology_library [list $SSLIB]
+Loading db file '/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db'
+1
+sh mkdir -p ../report/fm
+## Reference: RTL (same file list as syn.tcl)
+set RTL_FILES [list "/home/ahesham/Desktop/Project/RTL/${design}.v"]
+/home/ahesham/Desktop/Project/RTL/Transceiver.v
+read_sverilog -container r $RTL_FILES
+No target library specified, default is WORK
+Initializing DesignWare ...
+Initialization Complete
+Loading verilog file '/home/ahesham/Desktop/Project/RTL/Transceiver.v'
+Loading include file '/home/ahesham/Desktop/Project/RTL/parity_gen.v'
+Loading include file '/home/ahesham/Desktop/Project/RTL/parity_checker.v'
+Loading include file '/home/ahesham/Desktop/Project/RTL/Tx_fsm.v'
+Loading include file '/home/ahesham/Desktop/Project/RTL/Tx_framing.v'
+Loading include file '/home/ahesham/Desktop/Project/RTL/Tx_wrapper.v'
+Loading include file '/home/ahesham/Desktop/Project/RTL/Rx_fsm.sv'
+Loading include file '/home/ahesham/Desktop/Project/RTL/Rx_wrapper.v'
+Current container set to 'r'
+1
+set_top r:/WORK/${design}
+Setting top design to 'r:/WORK/Transceiver'
+Status:   Elaborating design Transceiver   ...  
+Status:   Elaborating design Tx_wrapper   ...  
+Status:   Elaborating design Tx_fsm   ...  
+Status:   Elaborating design Tx_framing   ...  
+Status:   Elaborating design parity_gen   ...  
+Status:   Elaborating design Rx_wrapper   ...  
+Status:   Elaborating design parity_checker   ...  
+Status:   Elaborating design Rx_fsm   ...  
+Warning: Signed to unsigned assignment occurs. (File: /home/ahesham/Desktop/Project/RTL/Rx_fsm.sv Line: 20)  (FMR_VLOG-063)
+Warning: Signed to unsigned assignment occurs. (File: /home/ahesham/Desktop/Project/RTL/Rx_fsm.sv Line: 29)  (FMR_VLOG-063)
+Warning: Signed to unsigned assignment occurs. (File: /home/ahesham/Desktop/Project/RTL/Rx_fsm.sv Line: 30)  (FMR_VLOG-063)
+Warning: Signed to unsigned assignment occurs. (File: /home/ahesham/Desktop/Project/RTL/Rx_fsm.sv Line: 33)  (FMR_VLOG-063)
+Status:  Implementing inferred operators...
+
+************ Library Checking Summary ************
+Warning:  118 unlinked power cell(s) with no power down functions on outputs.
+Warning:  29 unlinked power cell(s) with no power down function on an ff or latch.
+        Use 'report_libraries -defects all' for more details.
+**************************************************
+
+Top design set to 'r:/WORK/Transceiver' with warnings
+Reference design set to 'r:/WORK/Transceiver'
+1
+## Implementation: synthesized netlist
+read_verilog -container i "../output/${design}.v"
+No target library specified, default is WORK
+Loading verilog file '/home/ahesham/PROJECT/syn/output/Transceiver.v'
+Current container set to 'i'
+1
+set_top i:/WORK/${design}
+Setting top design to 'i:/WORK/Transceiver'
+Status:  Implementing inferred operators...
+
+************ Library Checking Summary ************
+Warning:  118 unlinked power cell(s) with no power down functions on outputs.
+Warning:  29 unlinked power cell(s) with no power down function on an ff or latch.
+        Use 'report_libraries -defects all' for more details.
+**************************************************
+
+Top design successfully set to 'i:/WORK/Transceiver'
+Implementation design set to 'i:/WORK/Transceiver'
+1
+match
+Reference design is 'r:/WORK/Transceiver'
+Implementation design is 'i:/WORK/Transceiver'
+Status:  Checking designs...
+Status:  Building verification models...
+Status:  Processing Guide Commands...
+Status:  Generating datapath components ...
+Status:  Qualifying datapath components ...
+Status:  Datapath qualification complete.
+
+***************************** Guidance Summary *****************************
+                                         Status
+Command                 Accepted   Rejected  Unsupported  Unprocessed  Total
+----------------------------------------------------------------------------
+change_names        :          1          0          0          0          1
+environment         :          4          0          0          0          4
+instance_map        :          7          0          0          0          7
+inv_push            :          1          0          0          0          1
+mark                :          6          0          0          0          6
+ungroup             :          9          0          0          0          9
+uniquify            :          1          0          0          0          1
+
+SVF files read:
+  ../output/Transceiver.svf
+
+SVF files produced:
+  formality_svf/
+    svf.txt
+****************************************************************************
+
+Status:  Matching...
+    
+*********************************** Matching Results ***********************************    
+ 56 Compare points matched by name    
+ 0 Compare points matched by signature analysis    
+ 0 Compare points matched by topology    
+ 29 Matched primary inputs, black-box outputs    
+ 0(0) Unmatched reference(implementation) compare points    
+ 0(0) Unmatched reference(implementation) primary inputs, black-box outputs    
+****************************************************************************************
+
+1
+report_unmatched_points > ../report/fm/unmatched_points.rpt
+set successful [verify]
+Reference design is 'r:/WORK/Transceiver'
+Implementation design is 'i:/WORK/Transceiver'
+    
+*********************************** Matching Results ***********************************    
+ 56 Compare points matched by name    
+ 0 Compare points matched by signature analysis    
+ 0 Compare points matched by topology    
+ 29 Matched primary inputs, black-box outputs    
+ 0(0) Unmatched reference(implementation) compare points    
+ 0(0) Unmatched reference(implementation) primary inputs, black-box outputs    
+****************************************************************************************
+
+Status:  Verifying...
+
+***************************** Synopsys Auto Setup Summary ******************************
+
+!!! Synopsys Auto Setup Mode was enabled. !!!
+!!! Verification results are valid assuming the following setup constraints: !!!
+
+### RTL Interpretation Setup
+   set hdlin_ignore_parallel_case false
+   set hdlin_ignore_full_case false
+   set hdlin_error_on_mismatch_message false
+   set hdlin_ignore_embedded_configuration true
+
+### Test Logic Setup
+   set verification_verify_directly_undriven_output false
+   For details see report_dont_verify_points and report_constants
+
+
+For further details on Synopsys Auto Setup Mode: Type man synopsys_auto_setup
+****************************************************************************************
+
+
+********************************* Verification Results *********************************
+Verification SUCCEEDED
+   ATTENTION: synopsys_auto_setup mode was enabled.
+              See Synopsys Auto Setup Summary for details.
+----------------------------------------------------------
+ Reference design: r:/WORK/Transceiver
+ Implementation design: i:/WORK/Transceiver
+ 56 Passing compare points
+----------------------------------------------------------------------------------------
+Matched Compare Points     BBPin    Loop   BBNet     Cut    Port     DFF     LAT   TOTAL
+----------------------------------------------------------------------------------------
+Passing (equivalent)           0       0       0       0      29      27       0      56
+Failing (not equivalent)       0       0       0       0       0       0       0       0
+****************************************************************************************
+1
+if {!$successful} {
+    diagnose
+    analyze_points -failing
+}
+report_status         > ../report/fm/formality_verification_result.rpt
+report_passing_points > ../report/fm/passing_points.rpt
+report_failing_points > ../report/fm/failing_points.rpt
+report_aborted_points > ../report/fm/aborted_points.rpt
+start_gui
+1
+Information: Defining new variable 'design'. (CMD-041)
+Information: Defining new variable 'SSLIB'. (CMD-041)
+Information: Defining new variable 'RTL_FILES'. (CMD-041)
+Information: Defining new variable 'LIB_PATH'. (CMD-041)
+Information: Defining new variable 'successful'. (CMD-041)
+Information: Defining new variable 'hdlin_infer_enumerated_types'. (CMD-041)
+1
+fm_shell (verify)> 

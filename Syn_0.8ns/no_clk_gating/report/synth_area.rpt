@@ -1,0 +1,30 @@
+ 
+****************************************
+Report : area
+Design : Transceiver
+Version: G-2012.06-SP2
+Date   : Wed Nov 14 00:52:35 2018
+****************************************
+
+Information: Updating design information... (UID-85)
+Library(s) Used:
+
+    NangateOpenCellLibrary_ss0p95vn40c (File: /home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db)
+
+Number of ports:                           58
+Number of nets:                           171
+Number of cells:                          134
+Number of combinational cells:            107
+Number of sequential cells:                27
+Number of macros:                           0
+Number of buf/inv:                          6
+Number of references:                      19
+
+Combinational area:        130.073999
+Buf/Inv area:                3.192000
+Noncombinational area:     143.640005
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:           273.714004
+Total area:                 undefined
+1

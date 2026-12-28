@@ -1,0 +1,29 @@
+ 
+****************************************
+Report : constraint
+        -all_violators
+Design : Transceiver
+Version: G-2012.06-SP2
+Date   : Wed Nov 14 00:59:26 2018
+****************************************
+
+
+   max_fanout
+
+                             Required        Actual
+   Net                        Fanout         Fanout          Slack
+   -----------------------------------------------------------------
+   rst_n (dont_touch)          16.00          27.00         -11.00  (VIOLATED)
+
+   -----------------------------------------------------------------
+   Total                      1                 -11.00  
+
+   max_area
+
+                             Required        Actual
+   Design                      Area           Area           Slack
+   -----------------------------------------------------------------
+   Transceiver                  0.00         256.42        -256.42  (VIOLATED)
+
+
+1

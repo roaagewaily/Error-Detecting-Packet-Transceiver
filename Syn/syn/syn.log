@@ -1,0 +1,654 @@
+
+                      Design Compiler Graphical
+                            DC Ultra (TM)
+                             DFTMAX (TM)
+                         Power Compiler (TM)
+                           DesignWare (R)
+                           DC Expert (TM)
+                         Design Vision (TM)
+                          HDL Compiler (TM)
+                         VHDL Compiler (TM)
+                            DFT Compiler
+                        Library Compiler (TM)
+                         Design Compiler(R)
+
+          Version G-2012.06-SP2 for RHEL64 -- Aug 31, 2012
+               Copyright (c) 1988-2012 Synopsys, Inc.
+
+This software and the associated documentation are confidential and 
+proprietary to Synopsys, Inc. Your use or disclosure of this software 
+is subject to the terms and conditions of a written license agreement 
+between you, or your company, and Synopsys, Inc.
+
+Initializing...
+# Run from Project/run :  dc_shell -f ../syn/syn.tcl | tee ../syn/syn.log
+set design Transceiver
+Transceiver
+set GATE   0                 ;# 0 = no clock gating, 1 = clock gating
+0
+set tag    [expr {$GATE ? "clk_gating" : "no_clk_gating"}]
+no_clk_gating
+set_app_var search_path "/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM"
+/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM
+set_app_var link_library "* NangateOpenCellLibrary_ss0p95vn40c.db"
+* NangateOpenCellLibrary_ss0p95vn40c.db
+set_app_var target_library "NangateOpenCellLibrary_ss0p95vn40c.db"
+NangateOpenCellLibrary_ss0p95vn40c.db
+sh rm -rf work
+sh mkdir -p work
+# Folders are created first, so nothing deletes the SVF later
+sh mkdir -p ../report
+sh rm -rf ../output
+sh mkdir -p ../output
+# Guidance file for Formality
+set_svf ../output/${design}.svf
+1
+define_design_lib work -path ./work
+1
+# Add any other RTL files here, submodules before the top
+set RTL_FILES [list "/home/ahesham/Desktop/Project/RTL/${design}.v"]
+/home/ahesham/Desktop/Project/RTL/Transceiver.v
+analyze -library work -format sverilog $RTL_FILES
+Running PRESTO HDLC
+Compiling source file /home/ahesham/Desktop/Project/RTL/Transceiver.v
+Searching for /home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/parity_gen.v
+Searching for /home/ahesham/Desktop/Project/RTL/parity_gen.v
+Opening include file /home/ahesham/Desktop/Project/RTL/parity_gen.v
+Searching for /home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/parity_checker.v
+Searching for /home/ahesham/Desktop/Project/RTL/parity_checker.v
+Opening include file /home/ahesham/Desktop/Project/RTL/parity_checker.v
+Searching for /home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/Tx_fsm.v
+Searching for /home/ahesham/Desktop/Project/RTL/Tx_fsm.v
+Opening include file /home/ahesham/Desktop/Project/RTL/Tx_fsm.v
+Searching for /home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/Tx_framing.v
+Searching for /home/ahesham/Desktop/Project/RTL/Tx_framing.v
+Opening include file /home/ahesham/Desktop/Project/RTL/Tx_framing.v
+Searching for /home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/Tx_wrapper.v
+Searching for /home/ahesham/Desktop/Project/RTL/Tx_wrapper.v
+Opening include file /home/ahesham/Desktop/Project/RTL/Tx_wrapper.v
+Searching for /home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/Rx_fsm.sv
+Searching for /home/ahesham/Desktop/Project/RTL/Rx_fsm.sv
+Opening include file /home/ahesham/Desktop/Project/RTL/Rx_fsm.sv
+Warning:  /home/ahesham/Desktop/Project/RTL/Rx_fsm.sv:1: Using default enum base size of 32. (VER-533)
+Searching for /home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/Rx_wrapper.v
+Searching for /home/ahesham/Desktop/Project/RTL/Rx_wrapper.v
+Opening include file /home/ahesham/Desktop/Project/RTL/Rx_wrapper.v
+Presto compilation completed successfully.
+Loading db file '/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db'
+1
+elaborate $design -lib work
+Loading db file '/usr/synopsys/Design_Compiler/libraries/syn/gtech.db'
+Loading db file '/usr/synopsys/Design_Compiler/libraries/syn/standard.sldb'
+  Loading link library 'NangateOpenCellLibrary_ss0p95vn40c'
+  Loading link library 'gtech'
+Running PRESTO HDLC
+Presto compilation completed successfully.
+Elaborated 1 design.
+Current design is now 'Transceiver'.
+Information: Building the design 'Tx_wrapper'. (HDL-193)
+Presto compilation completed successfully.
+Information: Building the design 'Rx_wrapper'. (HDL-193)
+Presto compilation completed successfully.
+Information: Building the design 'Tx_fsm'. (HDL-193)
+
+Statistics for case statements in always block at line 26 in file
+	'/home/ahesham/Desktop/Project/RTL/Tx_fsm.v'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            27            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine Tx_fsm line 19 in file
+		'/home/ahesham/Desktop/Project/RTL/Tx_fsm.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|       cs_reg        | Flip-flop |   2   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Information: Building the design 'Tx_framing'. (HDL-193)
+
+Statistics for case statements in always block at line 28 in file
+	'/home/ahesham/Desktop/Project/RTL/Tx_framing.v'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            29            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine Tx_framing line 19 in file
+		'/home/ahesham/Desktop/Project/RTL/Tx_framing.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|     PAYLOAD_reg     | Flip-flop |  11   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Information: Building the design 'parity_gen'. (HDL-193)
+Presto compilation completed successfully.
+Information: Building the design 'parity_checker'. (HDL-193)
+Presto compilation completed successfully.
+Information: Building the design 'Rx_fsm'. (HDL-193)
+Warning:  /home/ahesham/Desktop/Project/RTL/Rx_fsm.sv:29: signed to unsigned assignment occurs. (VER-318)
+
+Statistics for case statements in always block at line 26 in file
+	'/home/ahesham/Desktop/Project/RTL/Rx_fsm.sv'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            27            |    auto/auto     |
+===============================================
+
+Statistics for case statements in always block at line 41 in file
+	'/home/ahesham/Desktop/Project/RTL/Rx_fsm.sv'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            47            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine Rx_fsm line 18 in file
+		'/home/ahesham/Desktop/Project/RTL/Rx_fsm.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|       cs_reg        | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+	in routine Rx_fsm line 41 in file
+		'/home/ahesham/Desktop/Project/RTL/Rx_fsm.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|    Rx_error_reg     | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|     Rx_data_reg     | Flip-flop |  11   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    Rx_valid_reg     | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+1
+current_design $design
+Current design is 'Transceiver'.
+{Transceiver}
+link
+
+  Linking design 'Transceiver'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  * (8 designs)               /home/ahesham/PROJECT/syn/run/Transceiver.db, etc
+  NangateOpenCellLibrary_ss0p95vn40c (library) /home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db
+
+1
+check_design
+ 
+****************************************
+check_design summary:
+Version:     G-2012.06-SP2
+Date:        Wed Nov 14 01:31:14 2018
+****************************************
+
+                   Name                                            Total
+--------------------------------------------------------------------------------
+Cells                                                              13
+    Connected to power or ground (LINT-32)                         11
+    Nets connected to multiple pins on same cell (LINT-33)          2
+--------------------------------------------------------------------------------
+
+Warning: In design 'Tx_framing', a pin on submodule 'hdr' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'd_in[10]' is connected to logic 1. 
+Warning: In design 'Tx_framing', a pin on submodule 'hdr' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'd_in[9]' is connected to logic 1. 
+Warning: In design 'Tx_framing', a pin on submodule 'hdr' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'd_in[8]' is connected to logic 1. 
+Warning: In design 'Tx_framing', a pin on submodule 'hdr' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'd_in[7]' is connected to logic 1. 
+Warning: In design 'Tx_framing', a pin on submodule 'hdr' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'd_in[6]' is connected to logic 1. 
+Warning: In design 'Tx_framing', a pin on submodule 'hdr' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'd_in[5]' is connected to logic 1. 
+Warning: In design 'Tx_framing', a pin on submodule 'hdr' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'd_in[4]' is connected to logic 0. 
+Warning: In design 'Tx_framing', a pin on submodule 'hdr' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'd_in[3]' is connected to logic 1. 
+Warning: In design 'Tx_framing', a pin on submodule 'hdr' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'd_in[2]' is connected to logic 0. 
+Warning: In design 'Tx_framing', a pin on submodule 'hdr' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'd_in[1]' is connected to logic 1. 
+Warning: In design 'Tx_framing', a pin on submodule 'hdr' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'd_in[0]' is connected to logic 1. 
+Warning: In design 'Tx_framing', the same net is connected to more than one pin on submodule 'hdr'. (LINT-33)
+   Net '*Logic1*' is connected to pins 'd_in[10]', 'd_in[9]'', 'd_in[8]', 'd_in[7]', 'd_in[6]', 'd_in[5]', 'd_in[3]', 'd_in[1]', 'd_in[0]'.
+Warning: In design 'Tx_framing', the same net is connected to more than one pin on submodule 'hdr'. (LINT-33)
+   Net '*Logic0*' is connected to pins 'd_in[4]', 'd_in[2]''.
+1
+source ../cons/cons.tcl
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Current design is 'Transceiver'.
+Current design is 'Transceiver'.
+1
+check_timing
+Information: Updating graph... (UID-83)
+Information: Updating design information... (UID-85)
+
+Information: Checking generated_clocks...
+
+Information: Checking loops...
+
+Information: Checking no_input_delay...
+
+Information: Checking unconstrained_endpoints...
+
+Information: Checking pulse_clock_cell_type...
+
+Information: Checking no_driving_cell...
+
+Information: Checking partial_input_delay...
+1
+report_clock
+ 
+****************************************
+Report : clocks
+Design : Transceiver
+Version: G-2012.06-SP2
+Date   : Wed Nov 14 01:31:14 2018
+****************************************
+
+Attributes:
+    d - dont_touch_network
+    f - fix_hold
+    p - propagated_clock
+    G - generated_clock
+    g - lib_generated_clock
+
+Clock          Period   Waveform            Attrs     Sources
+--------------------------------------------------------------------------------
+clk              0.80   {0 0.4}             d f       {clk}
+--------------------------------------------------------------------------------
+1
+report_design
+ 
+****************************************
+Report : design
+Design : Transceiver
+Version: G-2012.06-SP2
+Date   : Wed Nov 14 01:31:14 2018
+****************************************
+
+Design allows ideal nets on clock nets.
+
+Library(s) Used:
+
+    gtech (File: /usr/synopsys/Design_Compiler/libraries/syn/gtech.db)
+
+Flip-Flop Types:
+
+    No flip-flop types specified.
+
+Latch Types:
+
+    No latch types specified.
+
+Operating Conditions:
+
+
+    Operating Condition Name : worst_low
+    Library : NangateOpenCellLibrary_ss0p95vn40c
+    Process :   1.00
+    Temperature : -40.00
+    Voltage :   0.95
+    Interconnect Model : balanced_tree
+
+Wire Loading Model:
+
+    Selected from the default (area not fully known).
+
+Name           :   5K_hvratio_1_1
+Location       :   NangateOpenCellLibrary_ss0p95vn40c
+Resistance     :   0.00357143
+Capacitance    :   0.1774
+Area           :   0
+Slope          :   5
+Fanout   Length   Points Average Cap Std Deviation
+--------------------------------------------------------------
+     1     1.75
+     2     3.94
+     3     6.46
+     4     9.22
+     5    11.91
+     6    14.84
+     7    18.62
+     8    22.67
+     9    25.48
+    11    27.03
+
+
+
+Wire Loading Model Mode: top.
+
+Timing Ranges:
+
+    No timing ranges specified.
+
+Pin Input Delays:
+
+    None specified.
+
+Pin Output Delays:
+
+    None specified.
+
+Disabled Timing Arcs:
+
+    No arcs disabled.
+
+Required Licenses:
+
+    None Required
+
+Design Parameters:
+
+    None specified.
+
+Information: This design contains unmapped logic. (RPT-7)
+1
+if {$GATE} {
+    compile_ultra -gate_clock
+} else {
+    compile_ultra
+}
+Alib files are up-to-date.
+Loading db file '/usr/synopsys/Design_Compiler/libraries/syn/dw_foundation.sldb'
+Information: Failed to find dw_foundation.sldb in the user defined search_path, load it from 'Synopsys Root'. (UISN-70)
+Warning: DesignWare synthetic library dw_foundation.sldb is added to the synthetic_library in the current command. (UISN-40)
+Information: Evaluating DesignWare library utilization. (UISN-27)
+
+============================================================================
+| DesignWare Building Block Library  |         Version         | Available |
+============================================================================
+| Basic DW Building Blocks           | G-2012.06-DWBB_201206.2 |     *     |
+| Licensed DW Building Blocks        | G-2012.06-DWBB_201206.2 |     *     |
+============================================================================
+
+Information: Sequential output inversion is enabled.  SVF file must be used for formal verification. (OPT-1208)
+
+Information: There are 13 potential problems in your design. Please run 'check_design' for more information. (LINT-99)
+
+
+Loaded alib file './alib-52/NangateOpenCellLibrary_ss0p95vn40c.db.alib'
+Information: Ungrouping hierarchy Tx_dut before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy Rx_dut before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy Tx_dut/fsm before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy Tx_dut/framing before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy Rx_dut/Rx_parity_gen before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy Rx_dut/syndrome_check before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy Rx_dut/Rx_fsm before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy Tx_dut/framing/hdr before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy Tx_dut/framing/payload before Pass 1 (OPT-776)
+Information: Ungrouping 9 of 10 hierarchies before Pass 1 (OPT-775)
+
+  Beginning Pass 1 Mapping
+  ------------------------
+  Processing 'Transceiver'
+Memory usage for J1 task 174 Mbytes -- main task 174 Mbytes.
+
+  Updating timing information
+Information: Updating design information... (UID-85)
+
+  Beginning Mapping Optimizations  (Ultra High effort)
+  -------------------------------
+
+   ELAPSED            WORST NEG TOTAL NEG  DESIGN                             MIN DELAY
+    TIME      AREA      SLACK     SLACK   RULE COST         ENDPOINT            COST   
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:00:05     283.3      0.00       0.0      13.0                                0.00
+    0:00:05     283.3      0.00       0.0      13.0                                0.00
+    0:00:05     283.3      0.00       0.0      13.0                                0.00
+    0:00:05     283.3      0.00       0.0      13.0                                0.00
+  Re-synthesis Optimization (Phase 1)
+  Re-synthesis Optimization (Phase 2)
+    0:00:05     283.3      0.00       0.0      13.0                                0.00
+  Global Optimization (Phase 1)
+  Global Optimization (Phase 2)
+  Global Optimization (Phase 3)
+  Global Optimization (Phase 4)
+  Global Optimization (Phase 5)
+  Global Optimization (Phase 6)
+  Global Optimization (Phase 7)
+  Global Optimization (Phase 8)
+  Global Optimization (Phase 9)
+  Global Optimization (Phase 10)
+  Global Optimization (Phase 11)
+  Global Optimization (Phase 12)
+  Global Optimization (Phase 13)
+  Global Optimization (Phase 14)
+  Global Optimization (Phase 15)
+  Global Optimization (Phase 16)
+  Global Optimization (Phase 17)
+  Global Optimization (Phase 18)
+  Global Optimization (Phase 19)
+  Global Optimization (Phase 20)
+  Global Optimization (Phase 21)
+  Global Optimization (Phase 22)
+  Global Optimization (Phase 23)
+  Global Optimization (Phase 24)
+  Global Optimization (Phase 25)
+  Global Optimization (Phase 26)
+  Global Optimization (Phase 27)
+  Global Optimization (Phase 28)
+  Global Optimization (Phase 29)
+    0:00:05     276.6      0.00       0.0      13.0                                0.00
+
+
+
+  Beginning Delay Optimization Phase
+  ----------------------------------
+
+   ELAPSED            WORST NEG TOTAL NEG  DESIGN                             MIN DELAY
+    TIME      AREA      SLACK     SLACK   RULE COST         ENDPOINT            COST   
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:00:05     276.6      0.00       0.0      13.0                                0.00
+    0:00:05     276.6      0.00       0.0      13.0                                0.00
+    0:00:05     276.6      0.00       0.0      13.0                                0.00
+    0:00:05     276.6      0.00       0.0      13.0                                0.00
+    0:00:05     276.6      0.00       0.0      13.0                                0.00
+    0:00:05     276.6      0.00       0.0      13.0                                0.00
+    0:00:05     276.6      0.00       0.0      13.0                                0.00
+    0:00:05     276.6      0.00       0.0      13.0                                0.00
+    0:00:05     276.6      0.00       0.0      13.0                                0.00
+    0:00:05     276.6      0.00       0.0      13.0                                0.00
+    0:00:05     276.6      0.00       0.0      13.0                                0.00
+    0:00:05     276.6      0.00       0.0      13.0                                0.00
+    0:00:05     276.6      0.00       0.0      13.0                                0.00
+
+  Beginning Delay Optimization
+  ----------------------------
+    0:00:05     276.6      0.00       0.0      13.0                                0.00
+    0:00:05     276.6      0.00       0.0      13.0                                0.00
+    0:00:05     276.6      0.00       0.0      13.0                                0.00
+    0:00:05     276.6      0.00       0.0      13.0                                0.00
+    0:00:05     276.6      0.00       0.0      13.0                                0.00
+    0:00:05     276.6      0.00       0.0      13.0                                0.00
+    0:00:05     276.6      0.00       0.0      13.0                                0.00
+    0:00:05     276.6      0.00       0.0      13.0                                0.00
+    0:00:05     276.6      0.00       0.0      13.0                                0.00
+    0:00:05     276.6      0.00       0.0      13.0                                0.00
+    0:00:05     276.6      0.00       0.0      13.0                                0.00
+    0:00:05     276.6      0.00       0.0      13.0                                0.00
+
+
+  Beginning Design Rule Fixing  (max_fanout)
+  ----------------------------
+
+   ELAPSED            WORST NEG TOTAL NEG  DESIGN                             MIN DELAY
+    TIME      AREA      SLACK     SLACK   RULE COST         ENDPOINT            COST   
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:00:06     276.6      0.00       0.0      13.0                                0.00
+    0:00:06     276.6      0.00       0.0      13.0                                0.00
+  Global Optimization (Phase 30)
+  Global Optimization (Phase 31)
+  Global Optimization (Phase 32)
+    0:00:06     276.6      0.00       0.0      13.0                                0.00
+    0:00:06     278.2      0.00       0.0      11.0                                0.00
+    0:00:06     278.2      0.00       0.0      11.0                                0.00
+    0:00:06     278.2      0.00       0.0      11.0                                0.00
+    0:00:08     278.2      0.00       0.0      11.0                                0.00
+    0:00:08     278.2      0.00       0.0      11.0                                0.00
+
+   ELAPSED            WORST NEG TOTAL NEG  DESIGN                             MIN DELAY
+    TIME      AREA      SLACK     SLACK   RULE COST         ENDPOINT            COST   
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:00:08     278.2      0.00       0.0      11.0                                0.00
+    0:00:09     275.6      0.00       0.0      11.0                                0.00
+
+
+  Beginning Area-Recovery Phase  (max_area 0)
+  -----------------------------
+
+   ELAPSED            WORST NEG TOTAL NEG  DESIGN                             MIN DELAY
+    TIME      AREA      SLACK     SLACK   RULE COST         ENDPOINT            COST   
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:00:09     275.6      0.00       0.0      11.0                                0.00
+    0:00:09     275.6      0.00       0.0      11.0                                0.00
+  Global Optimization (Phase 33)
+  Global Optimization (Phase 34)
+  Global Optimization (Phase 35)
+  Global Optimization (Phase 36)
+  Global Optimization (Phase 37)
+    0:00:09     274.8      0.00       0.0      11.0                                0.00
+    0:00:09     274.8      0.00       0.0      11.0                                0.00
+  Global Optimization (Phase 38)
+  Global Optimization (Phase 39)
+  Global Optimization (Phase 40)
+  Global Optimization (Phase 41)
+  Global Optimization (Phase 42)
+  Global Optimization (Phase 43)
+  Global Optimization (Phase 44)
+  Global Optimization (Phase 45)
+  Global Optimization (Phase 46)
+  Global Optimization (Phase 47)
+  Global Optimization (Phase 48)
+    0:00:09     273.7      0.00       0.0      11.0                                0.00
+    0:00:09     273.7      0.00       0.0      11.0                                0.00
+    0:00:09     273.7      0.00       0.0      11.0                                0.00
+    0:00:09     273.7      0.00       0.0      11.0                                0.00
+    0:00:09     273.7      0.00       0.0      11.0                                0.00
+    0:00:09     273.7      0.00       0.0      11.0                                0.00
+    0:00:09     273.7      0.00       0.0      11.0                                0.00
+    0:00:09     273.7      0.00       0.0      11.0                                0.00
+    0:00:09     273.7      0.00       0.0      11.0                                0.00
+    0:00:09     273.7      0.00       0.0      11.0                                0.00
+    0:00:09     273.7      0.00       0.0      11.0                                0.00
+    0:00:09     273.7      0.00       0.0      11.0                                0.00
+    0:00:09     273.7      0.00       0.0      11.0                                0.00
+    0:00:09     273.7      0.00       0.0      11.0                                0.00
+    0:00:09     273.7      0.00       0.0      11.0                                0.00
+    0:00:09     273.7      0.00       0.0      11.0                                0.00
+    0:00:09     273.7      0.00       0.0      11.0                                0.00
+    0:00:09     273.7      0.00       0.0      11.0                                0.00
+    0:00:09     273.7      0.00       0.0      11.0                                0.00
+    0:00:09     273.7      0.00       0.0      11.0                                0.00
+    0:00:09     273.7      0.00       0.0      11.0                                0.00
+Loading db file '/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db'
+
+  Optimization Complete
+  ---------------------
+1
+report_area       > ../report/synth_area_${tag}.rpt
+report_cell       > ../report/synth_cells_${tag}.rpt
+report_qor        > ../report/synth_qor_${tag}.rpt
+report_resources  > ../report/synth_resources_${tag}.rpt
+report_timing -max_paths 10    > ../report/synth_timing_${tag}.rpt
+report_timing -delay_type min  > ../report/synth_timing_hold_${tag}.rpt
+report_constraint -all_violators > ../report/synth_violations_${tag}.rpt
+report_power      > ../report/pwr_${tag}.rpt
+if {$GATE} { report_clock_gating > ../report/synth_clk_gating.rpt }
+write_sdc ../output/${design}.sdc
+1
+define_name_rules no_case -case_insensitive
+1
+change_names -rule no_case -hierarchy
+1
+change_names -rule verilog -hierarchy
+1
+set verilogout_no_tri   true
+true
+set verilogout_equation false
+false
+write -hierarchy -format verilog -output ../output/${design}.v
+Writing verilog file '/home/ahesham/PROJECT/syn/output/Transceiver.v'.
+1
+write -f ddc -hierarchy -output ../output/${design}.ddc
+Writing ddc file '../output/Transceiver.ddc'.
+1
+write_sdf ../output/${design}.sdf
+Information: Annotated 'cell' delays are assumed to include load delay. (UID-282)
+Information: Writing timing information to file '/home/ahesham/PROJECT/syn/output/Transceiver.sdf'. (WT-3)
+1
+set_svf -off
+1
+#gui_start
+#exit
+dc_shell> exit
+
+Memory usage for main task 174 Mbytes.
+Memory usage for this session 174 Mbytes.
+CPU usage for this session 14 seconds ( 0.00 hours ).
+
+Thank you...

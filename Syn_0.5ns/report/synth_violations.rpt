@@ -1,0 +1,37 @@
+ 
+****************************************
+Report : constraint
+        -all_violators
+Design : Transceiver
+Version: G-2012.06-SP2
+Date   : Tue Nov 13 23:46:32 2018
+****************************************
+
+
+   max_delay/setup ('clk' group)
+
+                             Required        Actual
+   Endpoint                 Path Delay     Path Delay        Slack
+   -----------------------------------------------------------------
+   Tx_link_out[2]               0.34           0.34 r         0.00  (VIOLATED: increase significant digits)
+
+
+   max_fanout
+
+                             Required        Actual
+   Net                        Fanout         Fanout          Slack
+   -----------------------------------------------------------------
+   rst_n (dont_touch)          16.00          27.00         -11.00  (VIOLATED)
+
+   -----------------------------------------------------------------
+   Total                      1                 -11.00  
+
+   max_area
+
+                             Required        Actual
+   Design                      Area           Area           Slack
+   -----------------------------------------------------------------
+   Transceiver                  0.00         297.92        -297.92  (VIOLATED)
+
+
+1
