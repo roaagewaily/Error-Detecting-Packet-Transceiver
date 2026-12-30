@@ -1,0 +1,92 @@
+Information: Updating graph... (UID-83)
+Information: Updating design information... (UID-85)
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : Transceiver
+Scenario(s): setup_tt setup_ss40
+Version: G-2012.06-ICC-SP2
+Date   : Thu Dec 20 14:54:31 2018
+****************************************
+
+ * Some/all delay information is back-annotated.
+
+  Startpoint: Rx_link_in[6]
+              (input port clocked by clk)
+  Endpoint: Rx_dut_Rx_fsm_Rx_error_reg
+            (rising edge-triggered flip-flop clocked by clk)
+  Scenario: setup_tt
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path      Voltage
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00      
+  clock network delay (ideal)                             0.00       0.00      
+  input external delay                                    0.20       0.20 r    
+  Rx_link_in[6] (in)                                      0.01       0.21 r    1.10
+  U130/Z (XOR2_X1)                                        0.07 *     0.28 r    1.10
+  U148/ZN (XNOR2_X1)                                      0.05 *     0.33 r    1.10
+  U149/ZN (XNOR2_X1)                                      0.05 *     0.37 r    1.10
+  U150/ZN (OAI22_X1)                                      0.03 *     0.40 f    1.10
+  U151/ZN (AOI221_X1)                                     0.07 *     0.47 r    1.10
+  U153/ZN (OAI211_X1)                                     0.04 *     0.52 f    1.10
+  U154/ZN (AOI21_X1)                                      0.06 *     0.57 r    1.10
+  U160/ZN (NOR2_X1)                                       0.01 *     0.58 f    1.10
+  Rx_dut_Rx_fsm_Rx_error_reg/D (DFFR_X1)                  0.00 *     0.58 f    1.10
+  data arrival time                                                  0.58      
+
+  clock clk (rise edge)                                   0.80       0.80      
+  clock network delay (ideal)                             0.00       0.80      
+  clock uncertainty                                      -0.04       0.76      
+  Rx_dut_Rx_fsm_Rx_error_reg/CK (DFFR_X1)                 0.00       0.76 r    
+  library setup time                                     -0.03       0.73      
+  data required time                                                 0.73      
+  ------------------------------------------------------------------------------------
+  data required time                                                 0.73      
+  data arrival time                                                 -0.58      
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                        0.15      
+
+
+  Startpoint: Rx_link_in[6]
+              (input port clocked by clk)
+  Endpoint: Rx_dut_Rx_fsm_Rx_valid_reg
+            (rising edge-triggered flip-flop clocked by clk)
+  Scenario: setup_ss40
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path      Voltage
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00      
+  clock network delay (ideal)                             0.00       0.00      
+  input external delay                                    0.20       0.20 r    
+  Rx_link_in[6] (in)                                      0.01       0.21 r    0.95
+  U130/Z (XOR2_X1)                                        0.05 *     0.26 r    0.95
+  U148/ZN (XNOR2_X1)                                      0.05 *     0.31 r    0.95
+  U149/ZN (XNOR2_X1)                                      0.04 *     0.35 r    0.95
+  U150/ZN (OAI22_X1)                                      0.03 *     0.38 f    0.95
+  U151/ZN (AOI221_X1)                                     0.05 *     0.43 r    0.95
+  U153/ZN (OAI211_X1)                                     0.04 *     0.48 f    0.95
+  U154/ZN (AOI21_X1)                                      0.04 *     0.52 r    0.95
+  Rx_dut_Rx_fsm_Rx_valid_reg/D (DFFR_X1)                  0.00 *     0.52 r    0.95
+  data arrival time                                                  0.52      
+
+  clock clk (rise edge)                                   0.80       0.80      
+  clock network delay (ideal)                             0.00       0.80      
+  clock uncertainty                                      -0.04       0.76      
+  Rx_dut_Rx_fsm_Rx_valid_reg/CK (DFFR_X1)                 0.00       0.76 r    
+  library setup time                                     -0.03       0.73      
+  data required time                                                 0.73      
+  ------------------------------------------------------------------------------------
+  data required time                                                 0.73      
+  data arrival time                                                 -0.52      
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                        0.21      
+
+
+1

@@ -1,0 +1,77 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay min
+        -max_paths 1
+Design : Transceiver
+Scenario(s): hold_ff40 hold_ff0
+Version: G-2012.06-ICC-SP2
+Date   : Thu Dec 20 14:54:31 2018
+****************************************
+
+ * Some/all delay information is back-annotated.
+
+  Startpoint: Rx_dut_Rx_fsm_cs_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: Rx_dut_Rx_fsm_Rx_data_reg_10_
+            (rising edge-triggered flip-flop clocked by clk)
+  Scenario: hold_ff40
+  Path Group: clk
+  Path Type: min
+
+  Point                                                   Incr       Path      Voltage
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00      
+  clock network delay (ideal)                             0.00       0.00      
+  Rx_dut_Rx_fsm_cs_reg/CK (DFFR_X1)                       0.00       0.00 r    1.25
+  Rx_dut_Rx_fsm_cs_reg/QN (DFFR_X1)                       0.04       0.04 f    1.25
+  U124/ZN (NOR2_X1)                                       0.01 *     0.05 r    1.25
+  Rx_dut_Rx_fsm_Rx_data_reg_10_/D (DFFR_X1)               0.00 *     0.05 r    1.25
+  data arrival time                                                  0.05      
+
+  clock clk (rise edge)                                   0.00       0.00      
+  clock network delay (ideal)                             0.00       0.00      
+  clock uncertainty                                       0.02       0.02      
+  Rx_dut_Rx_fsm_Rx_data_reg_10_/CK (DFFR_X1)              0.00       0.02 r    
+  library hold time                                       0.01       0.03      
+  data required time                                                 0.03      
+  ------------------------------------------------------------------------------------
+  data required time                                                 0.03      
+  data arrival time                                                 -0.05      
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                        0.02      
+
+
+  Startpoint: Tx_data[3] (input port clocked by clk)
+  Endpoint: Tx_dut_framing_PAYLOAD_reg_3_
+            (rising edge-triggered flip-flop clocked by clk)
+  Scenario: hold_ff0
+  Path Group: clk
+  Path Type: min
+
+  Point                                                   Incr       Path      Voltage
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00      
+  clock network delay (ideal)                             0.00       0.00      
+  input external delay                                    0.04       0.04 f    
+  Tx_data[3] (in)                                         0.00       0.04 f    1.25
+  U200/ZN (NAND2_X1)                                      0.01 *     0.05 r    1.25
+  U201/ZN (OAI21_X1)                                      0.01 *     0.06 f    1.25
+  Tx_dut_framing_PAYLOAD_reg_3_/D (DFFR_X1)               0.00 *     0.06 f    1.25
+  data arrival time                                                  0.06      
+
+  clock clk (rise edge)                                   0.00       0.00      
+  clock network delay (ideal)                             0.00       0.00      
+  clock uncertainty                                       0.02       0.02      
+  Tx_dut_framing_PAYLOAD_reg_3_/CK (DFFR_X1)              0.00       0.02 r    
+  library hold time                                       0.01       0.03      
+  data required time                                                 0.03      
+  ------------------------------------------------------------------------------------
+  data required time                                                 0.03      
+  data arrival time                                                 -0.06      
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                        0.03      
+
+
+1

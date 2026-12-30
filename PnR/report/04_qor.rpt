@@ -1,0 +1,118 @@
+ 
+****************************************
+Report : qor
+Design : Transceiver
+Scenario(s): setup_tt setup_ss40 hold_ff40 hold_ff0
+Version: G-2012.06-ICC-SP2
+Date   : Thu Dec 20 14:54:31 2018
+****************************************
+
+
+  Scenario 'setup_tt'
+  Timing Path Group 'clk'
+  -----------------------------------
+  Levels of Logic:               8.00
+  Critical Path Length:          0.38
+  Critical Path Slack:           0.15
+  Critical Path Clk Period:      0.80
+  Total Negative Slack:          0.00
+  No. of Violating Paths:        0.00
+  Worst Hold Violation:          0.00
+  Total Hold Violation:          0.00
+  No. of Hold Violations:        0.00
+  -----------------------------------
+
+
+  Scenario 'setup_ss40'
+  Timing Path Group 'clk'
+  -----------------------------------
+  Levels of Logic:               7.00
+  Critical Path Length:          0.32
+  Critical Path Slack:           0.21
+  Critical Path Clk Period:      0.80
+  Total Negative Slack:          0.00
+  No. of Violating Paths:        0.00
+  Worst Hold Violation:          0.00
+  Total Hold Violation:          0.00
+  No. of Hold Violations:        0.00
+  -----------------------------------
+
+
+  Scenario 'hold_ff40'
+  Timing Path Group 'clk'
+  -----------------------------------
+  Levels of Logic:               0.00
+  Critical Path Length:          0.00
+  Critical Path Slack:           0.00
+  Critical Path Clk Period:       n/a
+  Total Negative Slack:          0.00
+  No. of Violating Paths:        0.00
+  Worst Hold Violation:          0.00
+  Total Hold Violation:          0.00
+  No. of Hold Violations:        0.00
+  -----------------------------------
+
+
+  Scenario 'hold_ff0'
+  Timing Path Group 'clk'
+  -----------------------------------
+  Levels of Logic:               0.00
+  Critical Path Length:          0.00
+  Critical Path Slack:           0.00
+  Critical Path Clk Period:       n/a
+  Total Negative Slack:          0.00
+  No. of Violating Paths:        0.00
+  Worst Hold Violation:          0.00
+  Total Hold Violation:          0.00
+  No. of Hold Violations:        0.00
+  -----------------------------------
+
+
+  Cell Count
+  -----------------------------------
+  Hierarchical Cell Count:          0
+  Hierarchical Port Count:          0
+  Leaf Cell Count:                135
+  Buf/Inv Cell Count:               7
+  CT Buf/Inv Cell Count:            0
+  Combinational Cell Count:       108
+  Sequential Cell Count:           27
+  Macro Count:                      0
+  -----------------------------------
+
+
+  Area
+  -----------------------------------
+  Combinational Area:      130.871999
+  Noncombinational Area:   143.640005
+  Buf/Inv Area:              3.990000
+  Net Area:                  0.000000
+  Net XLength        :         783.63
+  Net YLength        :         661.20
+  -----------------------------------
+  Cell Area:               274.512004
+  Design Area:             274.512004
+  Net Length        :         1444.83
+
+
+  Design Rules
+  -----------------------------------
+  Total Number of Nets:           172
+  Nets With Violations:             0
+  Max Trans Violations:             0
+  Max Cap Violations:               0
+  -----------------------------------
+
+
+  Hostname: localhost.localdomain
+
+  Compile CPU Statistics
+  -----------------------------------------
+  Resource Sharing:                    0.00
+  Logic Optimization:                  0.00
+  Mapping Optimization:                0.22
+  -----------------------------------------
+  Overall Compile Time:                0.24
+  Overall Compile Wall Clock Time:     0.35
+
+1

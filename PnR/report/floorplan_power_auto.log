@@ -1,0 +1,663 @@
+
+                          IC Compiler (TM)
+                         IC Compiler-PC (TM)
+                         IC Compiler-XP (TM)
+                         IC Compiler-DP (TM)
+
+        Version G-2012.06-ICC-SP2 for RHEL64 -- Aug 24, 2012
+
+Zroute is the default router for ICC, ICC-PC and ICC-DP in IC Compiler.
+         Classic router will continue to be fully supported.
+
+               Copyright (c) 1988-2012 Synopsys, Inc.
+
+This software and the associated documentation are confidential and 
+proprietary to Synopsys, Inc. Your use or disclosure of this software 
+is subject to the terms and conditions of a written license agreement 
+between you, or your company, and Synopsys, Inc.
+
+Initializing...
+Initializing gui preferences from file  /home/ahesham/.synopsys_icc_prefs.tcl
+############### Test: automatic power grid, with small-chip numbers ####################
+# Works on a copy of the library (Transceiver_auto_mw), so the manual version is not touched
+set design Transceiver
+Transceiver
+set sc_dir "/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12"
+/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12
+set_app_var search_path "$sc_dir/lib/Front_End/Liberty/NLDM"
+/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM
+set_app_var link_library "* NangateOpenCellLibrary_tt1p1v25c.db"
+* NangateOpenCellLibrary_tt1p1v25c.db
+set_app_var target_library "NangateOpenCellLibrary_tt1p1v25c.db"
+NangateOpenCellLibrary_tt1p1v25c.db
+open_mw_lib ${design}_auto_mw
+{Transceiver_auto_mw}
+open_mw_cel ${design}_setup
+Warning: Conflict unit found: MW tech file resistance unit is kOhm; Main Library resistance unit is MOhm. (IFS-007)
+Information: Opened "Transceiver_setup.CEL;1" from "/home/ahesham/Desktop/project/pnr/run/Transceiver_auto_mw" library. (MWUI-068)
+{Transceiver_setup}
+# Wire data (must be loaded again every time a saved design is opened)
+set tlupmax "$sc_dir/tech/rcxt/FreePDK45_10m_Cmax.tlup"
+/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/tech/rcxt/FreePDK45_10m_Cmax.tlup
+set tlupmin "$sc_dir/tech/rcxt/FreePDK45_10m_Cmin.tlup"
+/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/tech/rcxt/FreePDK45_10m_Cmin.tlup
+set tech2itf "$sc_dir/tech/rcxt/FreePDK45_10m.map"
+/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/tech/rcxt/FreePDK45_10m.map
+set_tlu_plus_files -max_tluplus $tlupmax -min_tluplus $tlupmin -tech2itf_map $tech2itf
+1
+############### FloorPlan ####################
+# 0.7 : same utilization as the manual version, core 19.76 x 19.6 um
+# 5   : border. The ring needs only 3 gaps x 0.5 + 2 wires x 0.5 = 2.5, so this can be reduced later
+create_floorplan -core_utilization 0.7     -start_first_row -flip_first_row     -left_io2core 2.5 -bottom_io2core 2.5 -right_io2core 2.5 -top_io2core 2.5
+0 pads are constrained in TDF table
+There are 0 IO pads 0 corner pads in total
+Start to create wire tracks ...
+Warning: Pin constraints not found for top block.  Default pin constraints are saved. (FPHSM-0010)
+Warning: Cell instance U119 is not completely placed inside top block Transceiver_setup (FPHSM-1800)
+Warning: Current cell: cell placement is incomplete and will be ignored (FPHSM-1829)
+Number of terminals created: 58.
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+Name                Original Ports
+Transceiver_setup               58
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+Completed pin assignment.
+Elapsed =    0:00:00, CPU =    0:00:00
+Planner Summary:
+This floorplan is created by using tile name (unit).
+	Row Direction = HORIZONTAL
+	Control Parameter =  Aspect Ratio
+	Core Utilization = 0.707
+	Number Of Rows = 14
+	Core Width = 19.76
+	Core Height = 19.6
+	Aspect Ratio = 0.992
+	Double Back ON
+	Flip First Row = YES
+	Start From First Row = YES
+Planner run through successfully.
+1
+save_mw_cel -as ${design}_2_fp
+Information: Performing CEL netlist consistency check. (MWDC-118)
+Information: CEL consistency check PASSED. (MWDC-119)
+Information: Saved design named Transceiver_2_fp. (UIG-5)
+1
+############### Power Network ####################
+derive_pg_connection -power_net VDD -ground_net VSS -power_pin VDD -ground_pin VSS
+Information: connected 0 power ports and 0 ground ports
+1
+# Ring : metal5 horizontal, metal6 vertical
+# Width 0.5 : real current = 0.25 mW / 1.1 V = 0.23 mA, rough rule 1 um per 1 mA, so about 2 times enough
+# Gaps 0.5 : smaller than the lab's 0.8, because the lab uses metal9 and metal10, which need bigger gaps
+set_fp_rail_constraints -set_ring -nets {VDD VSS}     -horizontal_ring_layer { metal5 }     -vertical_ring_layer { metal6 }     -ring_spacing 0.5 -ring_width 0.5 -ring_offset 0.5 -extend_strap core_ring
+1
+# Straps : 1 to 2, because the core is only about 20 um wide (lab: 20 to 128)
+# Horizontal straps on metal7, not metal5 : a metal5 strap can sit over a cell row and block its vias
+set_fp_rail_constraints -add_layer -layer metal7 -direction horizontal -max_strap 2 -min_strap 1 -min_width 0.5 -spacing minimum
+1
+set_fp_rail_constraints -add_layer -layer metal6 -direction vertical   -max_strap 2 -min_strap 1 -min_width 0.5 -spacing minimum
+1
+# Power entry : middle of each side. Chip = 19.76 + 2 x 5 = 29.76 wide, 19.6 + 2 x 5 = 29.6 high
+create_fp_virtual_pad -net VDD -point {0 12.3}
+1
+create_fp_virtual_pad -net VDD -point {24.76 12.3}
+1
+create_fp_virtual_pad -net VSS -point {12.38 0}
+1
+create_fp_virtual_pad -net VSS -point {12.38 24.6}
+1
+# 22 mV : 2% of 1.1 V (same as lab).  1 mW : synthesis power 0.25 mW, x 4 for safety
+synthesize_fp_rail -nets {VDD VSS} -synthesize_power_plan -target_voltage_drop 22 -voltage_supply 1.1 -power_budget 1
+Geometry mapping begins.
+Removing all the files with the prefix Transceiver_setup in the directory ./pna_output
+Parasitics Operating Condition is max
+
+TLU+ File = /home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/tech/rcxt/FreePDK45_10m_Cmax.tlup
+TLU+ File = /home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/tech/rcxt/FreePDK45_10m_Cmin.tlup
+
+--------- Sanity Check on TLUPlus Files -------------
+1. Checking the conducting layer names in ITF and mapping file ... 
+[ Passed! ]
+2. Checking the via layer names in ITF and mapping file ... 
+[ Passed! ]
+3. Checking the consistency of Min Width and Min Spacing between MW-tech and ITF ... 
+[ Passed! ]
+----------------- Check Ends ------------------
+TLU+ based extraction:
+Resistance based on max model.
+Using operating temperature of 125.00 degree Celsius.
+EKL: layer 1, width 0.650 > max tlu+ tab range
+EKL: layer 1, width 0.650 > max tlu+ tab range
+EKL: layer 2, width 0.700 > max tlu+ tab range
+EKL: layer 2, width 0.700 > max tlu+ tab range
+EKL: layer 3, width 0.700 > max tlu+ tab range
+Getting the info of via resistance from TLU+ model
+via resistance of default area is used for layer 20
+via resistance of default area is used for layer 20
+lower mask id 1, upper mask id 2, via layer 12, resistivity 6.000000
+via resistance of default area is used for layer 21
+lower mask id 2, upper mask id 3, via layer 14, resistivity 5.000000
+lower mask id 3, upper mask id 4, via layer 16, resistivity 5.000000
+lower mask id 4, upper mask id 5, via layer 18, resistivity 3.000000
+lower mask id 5, upper mask id 6, via layer 20, resistivity 3.000000
+lower mask id 6, upper mask id 7, via layer 22, resistivity 3.000000
+lower mask id 7, upper mask id 8, via layer 24, resistivity 1.000000
+lower mask id 8, upper mask id 9, via layer 26, resistivity 1.000000
+lower mask id 9, upper mask id 10, via layer 28, resistivity 0.500000
+EKL: max metal layer: 10  max back metal layer: 0
+Ignoring all CONN views
+Number of pad instances: 0
+Geometry mapping took     0.02 seconds
+
+Name of design : Transceiver_setup
+Number of cell instance masters in the library : 20
+Number of cell instances in the design : 134
+Power Network Synthesis Begins ...
+Target IR drop : 22.000 mV
+Processing net VDD ...
+Average power dissipation in Transceiver_setup :     1.00 mW
+Power supply voltage :     1.10 V
+Average current in Transceiver_setup :     0.91 mA
+Total power of the unplaced cells : 	 1.000 mW
+100 percent of initial power plan synthesis is done.
+Performing Wire Cutting and Resizing of net VDD for Honoring Blockage Constraints
+Processing 1x1 straps
+Number of power pads reaching to the power ports of the leaf cells or blocks: 2
+Total assigned virtual connection port current is 0.909091
+Total assigned connected port current is 0.000000
+Total assigned current is 0.909091
+Total floating virtual connection port current is 0.000000
+Total floating connected port current is 0.000000
+Simulation begin ...
+Virtual Pad at (0.0000 12.3000) layer metal9 Supplies    0.46 mA Current (50.41%)
+Virtual Pad at (24.7600 12.3000) layer metal9 Supplies    0.45 mA Current (49.59%)
+Total Current from Pad Cells:    0.00 mA (0.00%)
+Total Current from Virtual Pads:    0.91 mA (100.00%)
+Maximum IR drop in Transceiver_setup : 0.98 mV
+Maximum current in Transceiver_setup : 0.458 mA
+Maximum EM of wires in Transceiver_setup : 8.601372e+00 A/cm, layer metal6
+Maximum EM of vias in Transceiver_setup : 5.845401e+05 A/cm_square, layer via6
+The PNS synthesizes the net VDD successfully
+The maximum IR drop of the synthesized net VDD is   0.981 mV
+Processing net VSS ...
+Average power dissipation in Transceiver_setup :     1.00 mW
+Power supply voltage :     1.10 V
+Average current in Transceiver_setup :     0.91 mA
+Total power of the unplaced cells : 	 1.000 mW
+Performing Wire Cutting of net VSS for Honoring Blockage Constraints
+Number of power pads reaching to the power ports of the leaf cells or blocks: 2
+Total assigned virtual connection port current is 0.909091
+Total assigned connected port current is 0.000000
+Total assigned current is 0.909091
+Total floating virtual connection port current is 0.000000
+Total floating connected port current is 0.000000
+Simulation begin ...
+Virtual Pad at (12.3800 0.0000) layer metal10 Supplies    0.46 mA Current (50.30%)
+Virtual Pad at (12.3800 24.6000) layer metal10 Supplies    0.45 mA Current (49.70%)
+Total Current from Pad Cells:    0.00 mA (0.00%)
+Total Current from Virtual Pads:    0.91 mA (100.00%)
+Maximum IR drop in Transceiver_setup : 1.94 mV
+Maximum current in Transceiver_setup : 0.457 mA
+Maximum EM of wires in Transceiver_setup : 6.594563e+00 A/cm, layer metal5
+Maximum EM of vias in Transceiver_setup : 5.833092e+05 A/cm_square, layer via6
+The PPS synthesizes the net VSS successfully
+The maximum IR drop of the synthesized net VSS is   1.938
+
+The statistics of PNS results
+Global Constraints Setting
+Remove Floating Segments:	On
+Use Stack Via:			On
+Same PG Width Sizing:		On
+Optimize Track Usage:		Off
+Keep Ring Outside Core Area:	Off
+No Straps Over Hard Macros:	Off
+No Straps Over Plan Groups:	Off
+No Straps Over Soft Macros:	Off
+Ignore Blockage:		Off
+Target IR drop :   22.00 mV
+Net name : VDD
+IR drop of the synthesized net :    0.98 mV
+Core ring segment: Horizontal: metal5, Width: 0.5000 microns
+Core ring segment: Vertical: metal6, Width: 0.5000 microns
+Layer: metal7, Direction: Horizontal, # of Straps: 1, PG spacing
+The maximum width of straps: 0.5000 microns
+The average width of straps: 0.5000 microns
+Layer: metal6, Direction: Vertical, # of Straps: 1, PG spacing
+The maximum width of straps: 0.5000 microns
+The average width of straps: 0.5000 microns
+The percentage of routing tracks used by the power net VDD for layer metal10: 0.00%
+The percentage of routing tracks used by the power net VDD for layer metal9: 0.00%
+The percentage of routing tracks used by the power net VDD for layer metal8: 0.00%
+The percentage of routing tracks used by the power net VDD for layer metal7: 6.00%
+The percentage of routing tracks used by the power net VDD for layer metal6: 11.99%
+The percentage of routing tracks used by the power net VDD for layer metal5: 6.19%
+The percentage of routing tracks used by the power net VDD for layer metal4: 0.00%
+The percentage of routing tracks used by the power net VDD for layer metal3: 0.00%
+The percentage of routing tracks used by the power net VDD for layer metal2: 0.00%
+The percentage of routing tracks used by the power net VDD for layer metal1: 0.00%
+The average percentage of routing tracks used by net VDD : 2.42%
+Net name : VSS
+IR drop of the synthesized net :    1.94 mV
+Core ring segment: Horizontal: metal5, Width: 0.5000 microns
+Core ring segment: Vertical: metal6, Width: 0.5000 microns
+Layer: metal7, Direction: Horizontal, # of Straps: 1, PG spacing
+The maximum width of straps: 0.5000 microns
+The average width of straps: 0.5000 microns
+Layer: metal6, Direction: Vertical, # of Straps: 1, PG spacing
+The maximum width of straps: 0.5000 microns
+The average width of straps: 0.5000 microns
+The percentage of routing tracks used by the power net VSS for layer metal10: 0.00%
+The percentage of routing tracks used by the power net VSS for layer metal9: 0.00%
+The percentage of routing tracks used by the power net VSS for layer metal8: 0.00%
+The percentage of routing tracks used by the power net VSS for layer metal7: 5.49%
+The percentage of routing tracks used by the power net VSS for layer metal6: 16.46%
+The percentage of routing tracks used by the power net VSS for layer metal5: 5.67%
+The percentage of routing tracks used by the power net VSS for layer metal4: 0.00%
+The percentage of routing tracks used by the power net VSS for layer metal3: 0.00%
+The percentage of routing tracks used by the power net VSS for layer metal2: 0.00%
+The percentage of routing tracks used by the power net VSS for layer metal1: 0.00%
+The average percentage of routing tracks used by net VSS : 2.76%
+Generating instance power and IR drop file ./pna_output/Transceiver_setup.inst_hl.pna
+Memory usage for design data :        606.208 Kbytes
+Generating Power Routing Tcl commands file ./pna_output/create_pns_pg.tcl
+Overall takes     0.00 seconds
+Please read Transceiver_setup.PNS.log for detail information
+Creating PNS Replay file ./pna_output/pns_replay.tcl
+Power network synthesis is done successfully.
+Reading power network analysis highlight file: ./pna_output/Transceiver_setup.VDD.pw_hl.pna ...
+Setting the IR threshold of drop ratio display to 0.100 mV
+Successfully create error file ./pna_output/VDD.VD.report
+Successfully loaded voltage drop map
+Report display map data ...
+Successfully created the VD report file icc_gui.output
+1
+commit_fp_rail
+Committing the synthesized power plan ... 
+Done with committing power plan!
+1
+# metal6 : connect the cell rows (metal1) up to the metal6 straps (same as lab)
+set_preroute_drc_strategy -max_layer metal6
+1
+preroute_standard_cells -fill_empty_rows -remove_floating_pieces
+Prerouting standard cells horizontally: 
+ [14.29%]  
+ [28.57%]  
+ [42.86%]  
+ [57.14%]  
+ [71.43%]  
+ [85.71%]  
+ [100.00%]  
+ [done] 
+
+[Prerouter] CPU = 00:00:00, Elapsed = 00:00:00
+	Peak Memory =      232M Data =        0M
+1
+analyze_fp_rail -nets {VDD VSS} -power_budget 1 -voltage_supply 1.1
+Geometry mapping begins.
+Removing all the files with the prefix Transceiver_setup in the directory ./pna_output
+Parasitics Operating Condition is max
+TLU+ based extraction:
+Resistance based on max model.
+Using operating temperature of 125.00 degree Celsius.
+Getting the info of via resistance from TLU+ model
+lower mask id 1, upper mask id 2, via layer 12, resistivity 6.000000
+lower mask id 2, upper mask id 3, via layer 14, resistivity 5.000000
+lower mask id 3, upper mask id 4, via layer 16, resistivity 5.000000
+lower mask id 4, upper mask id 5, via layer 18, resistivity 3.000000
+lower mask id 5, upper mask id 6, via layer 20, resistivity 3.000000
+lower mask id 6, upper mask id 7, via layer 22, resistivity 3.000000
+lower mask id 7, upper mask id 8, via layer 24, resistivity 1.000000
+lower mask id 8, upper mask id 9, via layer 26, resistivity 1.000000
+lower mask id 9, upper mask id 10, via layer 28, resistivity 0.500000
+EKL: max metal layer: 10  max back metal layer: 0
+Number of pad instances: 0
+Geometry mapping took     0.01 seconds
+All the cells are not placed
+
+Name of design : Transceiver_setup
+Number of cell instances in the design : 134
+Number of cell instance masters in the library : 20
+
+Processing power net VSS ...
+Number of power net wires : 13
+Number of vias : 114
+Average power dissipation in Transceiver_setup :     1.00 mW
+Power supply voltage :     1.10 V
+Assigning vias begins
+Assigning vias took     0.00 seconds
+Total power of the unplaced cells : 	 1.000 mW
+Assigning power net wires ...
+Reading virtual power pads
+Extracting power net VSS ...
+Number of power pad nodes connecting to power net VSS : 2
+Number of power pads reaching to the power ports of the leaf cells or blocks: 2
+Number of resistors in VSS : 203
+Number of nodes in VSS : 186
+Assigning netlists to simulation engine begins...
+Total assigned virtual connection port current is 0.909091
+Total assigned connected port current is 0.000000
+Total assigned current is 0.909091
+Total floating virtual connection port current is 0.000000
+Total floating connected port current is 0.000000
+Assigning netlists to simulation engine finished
+Simulation begin ...
+Virtual Pad at (12.3800 0.0000) layer metal10 Supplies    0.45 mA Current (50.04%)
+Virtual Pad at (12.3800 24.6000) layer metal10 Supplies    0.45 mA Current (49.96%)
+Total Current from Pad Cells:    0.00 mA (0.00%)
+Total Current from Virtual Pads:    0.91 mA (100.00%)
+Maximum IR drop in Transceiver_setup : 1.77 mV
+Maximum current in Transceiver_setup : 0.455 mA
+Maximum EM of wires in Transceiver_setup : 6.684105e+00 A/cm, layer metal5
+Maximum EM of vias in Transceiver_setup : 5.801838e+05 A/cm_square, layer via6
+
+Processing power net VDD ...
+Number of power net wires : 14
+Number of vias : 129
+Average power dissipation in Transceiver_setup :     1.00 mW
+Power supply voltage :     1.10 V
+Assigning vias begins
+Assigning vias took     0.00 seconds
+Total power of the unplaced cells : 	 1.000 mW
+Assigning power net wires ...
+Reading virtual power pads
+Extracting power net VDD ...
+Number of power pad nodes connecting to power net VDD : 2
+Number of power pads reaching to the power ports of the leaf cells or blocks: 2
+Number of resistors in VDD : 221
+Number of nodes in VDD : 202
+Assigning netlists to simulation engine begins...
+Total assigned virtual connection port current is 0.909091
+Total assigned connected port current is 0.000000
+Total assigned current is 0.909091
+Total floating virtual connection port current is 0.000000
+Total floating connected port current is 0.000000
+Assigning netlists to simulation engine finished
+Simulation begin ...
+Virtual Pad at (0.0000 12.3000) layer metal9 Supplies    0.46 mA Current (50.33%)
+Virtual Pad at (24.7600 12.3000) layer metal9 Supplies    0.45 mA Current (49.67%)
+Total Current from Pad Cells:    0.00 mA (0.00%)
+Total Current from Virtual Pads:    0.91 mA (100.00%)
+Maximum IR drop in Transceiver_setup : 1.26 mV
+Maximum current in Transceiver_setup : 0.458 mA
+Maximum EM of wires in Transceiver_setup : 5.291074e+00 A/cm, layer metal6
+Maximum EM of vias in Transceiver_setup : 5.836179e+05 A/cm_square, layer via6
+Generating instance power and IR drop file ./pna_output/Transceiver_setup.inst_hl.pna
+Overall takes     0.01 seconds
+Please read ./pna_output/Transceiver_setup.VPNA.log for detail information
+
+Summary of the Power Network Analysis Results
+Total Run Time:     0.02 seconds
+Output directory used: ./pna_output
+Average power dissipation in Transceiver_setup:    1.00 mW
+Power Supply Voltage:    1.10 Volt
+Number of the Analyzed Power/Ground Nets: 2
+
+Net Name: VSS
+Number of Pad Cells: 0
+Number of Pad Cells Supplying Current: 0
+Number of Virtual Pad Nodes: 2
+Number of Virtual Pad Nodes Supplying Current: 2
+Number of Net Wires: 13
+Number of Net Vias: 114
+Number of Extracted Resistors: 203
+Number of Extracted Nodes: 186
+Current from Pad Cells:    0.00 mA (0.00%)
+Current from Virtual Pad Nodes:    0.91 mA (100.00%)
+Maximum IR drop:   1.770 mV at (12.3850 12.2150) (23.0100 12.3850) layer metal1
+Maximum Wire EM: 6.684105e+00 A/cm at (12.3800 1.5000) (12.3850 2.0000) layer metal5
+Maximum Via EM: 5.801838e+05 A/cm_2 at (12.1300 1.5000) (12.6300 2.0000) layer via6
+The percentage of routing tracks used by the power net for layer metal10: 2.32%
+The percentage of routing tracks used by the power net for layer metal9: 0.00%
+The percentage of routing tracks used by the power net for layer metal8: 0.00%
+The percentage of routing tracks used by the power net for layer metal7: 10.99%
+The percentage of routing tracks used by the power net for layer metal6: 16.46%
+The percentage of routing tracks used by the power net for layer metal5: 5.67%
+The percentage of routing tracks used by the power net for layer metal4: 0.00%
+The percentage of routing tracks used by the power net for layer metal3: 0.00%
+The percentage of routing tracks used by the power net for layer metal2: 0.00%
+The percentage of routing tracks used by the power net for layer metal1: 10.55%
+The average percentage of routing tracks used by net VSS : 4.60%
+
+Net Name: VDD
+Number of Pad Cells: 0
+Number of Pad Cells Supplying Current: 0
+Number of Virtual Pad Nodes: 2
+Number of Virtual Pad Nodes Supplying Current: 2
+Number of Net Wires: 14
+Number of Net Vias: 129
+Number of Extracted Resistors: 221
+Number of Extracted Nodes: 202
+Current from Pad Cells:    0.00 mA (0.00%)
+Current from Virtual Pad Nodes:    0.91 mA (100.00%)
+Maximum IR drop:   1.262 mV at (0.7500 2.4150) (11.6150 2.5850) layer metal1
+Maximum Wire EM: 5.291074e+00 A/cm at (0.5000 11.1050) (1.0000 12.3000) layer metal6
+Maximum Via EM: 5.836179e+05 A/cm_2 at (0.5000 12.0500) (1.0000 12.5500) layer via6
+The percentage of routing tracks used by the power net for layer metal10: 0.00%
+The percentage of routing tracks used by the power net for layer metal9: 1.15%
+The percentage of routing tracks used by the power net for layer metal8: 0.00%
+The percentage of routing tracks used by the power net for layer metal7: 12.00%
+The percentage of routing tracks used by the power net for layer metal6: 11.99%
+The percentage of routing tracks used by the power net for layer metal5: 6.19%
+The percentage of routing tracks used by the power net for layer metal4: 0.00%
+The percentage of routing tracks used by the power net for layer metal3: 0.00%
+The percentage of routing tracks used by the power net for layer metal2: 0.00%
+The percentage of routing tracks used by the power net for layer metal1: 13.16%
+The average percentage of routing tracks used by net VDD : 4.45%
+PNA is done successfully.
+Reading power network analysis highlight file: ./pna_output/Transceiver_setup.VDD.pw_hl.pna ...
+Setting the IR threshold of drop ratio display to 0.100 mV
+Successfully create error file ./pna_output/VDD.VD.report
+Successfully loaded voltage drop map
+Report display map data ...
+Successfully created the VD report file icc_gui.output
+1
+create_fp_placement -incremental all
+Reference Point: Lower Left-hand corner of Core Base Array
+Warning: No scan chain found. (VFP-425)
+CPU time for freeing timing design =    0:00:00
+Elapsed time for freeing timing design =    0:00:00
+num_cpus = 1
+Reference Point: Lower Left-hand corner of Core Base Array
+Reference Point: Lower Left-hand corner of Core Base Array
+Reference Point: Lower Left-hand corner of Core Base Array
+Reference Point: Lower Left-hand corner of Core Base Array
+Reference Point: Lower Left-hand corner of Core Base Array
+flip_chip = 0
+*** Performing global placement...
+Transferring Data From Milkyway...
+Number of plan group pins = 0
+Auto detecting hierarchy nodes for grouping ...
+Warning: No hierarchy information in design. Hierarchy gravity turned off. (VFP-415)
+  0 blocks freed
+  0 bytes freed
+Placement Effort Level: Low
+Placement Design Stats
+Num std     cells  = 134 (fixed = 0)
+Num macros  cells  = 0 (fixed = 0)
+Num IOs     cells  = 0
+Num bump    cells  = 0
+Num LS/ISO  cells  = 0
+Num no type cells  = 0
+Num other   cells  = 0
+Num cells with no net connections = 0
+Num non-zero wt nets = 171
+Num     zero wt nets = 0
+A net with highest fanout (28) is rst_n
+grouping macros ...
+0 macro arrays generated automatically.
+0 array cells created
+No large HMs were processed
+coarse place 33% done.
+coarse place 67% done.
+coarse place 100% done.
+*********************************************
+Report     : Virtual Flat Placement
+Design     : Transceiver_setup
+Version    : G-2012.06-ICC-SP2
+Date       : Thu Dec 20 14:42:12 2018
+*********************************************
+
+Total wirelength: 2577.73
+Number of 100x100 tracks cell density regions: 1
+Number of low (< 10%) cell density regions: 0 (0.000%)
+Number of high (> 200%) cell density regions: 0 (0.000%)
+Maximum cell density: 73.58% (at 12 2 22 12)
+Checking hard macro to hard macro overlaps...
+Number of hard macro to hard macro overlaps: 0
+Checking hard macro to std cell overlaps...
+Number of hard macro to std cell overlaps: 0
+Checking plan group to plan group overlaps...
+Number of plan group to plan group overlaps: 0
+Number of TL cells overlapping PG: 0
+Number of cells violating core area: 0
+Total number of cells violating plan group or core area: 0
+Transferring Data to Milkyway ...
+*** global placement done.
+Begin Overlap Removal...
+[begin initializing data for legality checker]
+Initializing Data Structure ...
+  Reading technology information ...
+    Technology table contains 10 routable metal layers
+    This is considered as a 10-metal-layer design
+    Reading library information from DB ...
+  Reading misc information ...
+    array <unit> has 0 vertical and 14 horizontal rows
+    12 pre-routes for placement blockage/checking
+    270 pre-routes for map congestion calculation
+  Checking information read in ...
+    design style = Horizontal masters, Horizontal rows
+  Preprocessing design ...
+    splitting rows by natural obstacles ...
+[end initializing data for legality checker]
+Information: Running legalization in Fast-Mode! (DPI-029)
+ 
+****************************************
+  Report : Chip Summary
+  Design : Transceiver
+  Version: G-2012.06-ICC-SP2
+  Date   : Thu Dec 20 14:42:12 2018
+****************************************
+Std cell utilization: 70.67%  (1029/(1456-0))
+(Non-fixed + Fixed)
+Std cell utilization: 70.67%  (1029/(1456-0))
+(Non-fixed only)
+Chip area:            1456     sites, bbox (2.50 2.50 22.26 22.10) um
+Std cell area:        1029     sites, (non-fixed:1029   fixed:0)
+                      134      cells, (non-fixed:134    fixed:0)
+Macro cell area:      0        sites
+                      0        cells
+Placement blockages:  0        sites, (excluding fixed std cells)
+                      0        sites, (include fixed std cells & chimney area)
+                      0        sites, (complete p/g net blockages)
+Routing blockages:    0        sites, (partial p/g net blockages)
+                      0        sites, (routing blockages and signal pre-route)
+Lib cell count:       19 
+Avg. std cell width:  1.19 um 
+Site array:           unit     (width: 0.19 um, height: 1.40 um, rows: 14)
+Physical DB scale:    10000 db_unit = 1 um 
+
+ 
+****************************************
+  Report : pnet options
+  Design : Transceiver
+  Version: G-2012.06-ICC-SP2
+  Date   : Thu Dec 20 14:42:12 2018
+****************************************
+
+
+--------------------------------------------------------------------
+Layer      Blockage   Min_width   Min_height   Via_additive     Density
+--------------------------------------------------------------------
+metal1     none          ---         ---       via additive      ---
+metal2     none          ---         ---       via additive      ---
+metal3     none          ---         ---       via additive      ---
+metal4     none          ---         ---       via additive      ---
+metal5     none          ---         ---       via additive      ---
+metal6     none          ---         ---       via additive      ---
+metal7     none          ---         ---       via additive      ---
+metal8     none          ---         ---       via additive      ---
+metal9     none          ---         ---       via additive      ---
+metal10    none          ---         ---       via additive      ---
+Legalizing 134 illegal cells...
+Starting legalizer.
+Initial legalization:  100% (0 sec)
+Optimizations pass 1: 10% 20% 30% 40% 50% 60% 70% 80% 100% (0.0 sec)
+Optimizations pass 2: 10% 20% 30% 40% 50% 60% 70% 80% 100% (0.0 sec)
+Optimizations pass 3: 10% 20% 30% 40% 50% 60% 70% 80% 100% (0.0 sec)
+Legalization complete (0 total sec)
+ 
+****************************************
+  Report : Legalize Displacement
+  Design : Transceiver
+  Version: G-2012.06-ICC-SP2
+  Date   : Thu Dec 20 14:42:12 2018
+****************************************
+
+avg cell displacement:    0.378 um ( 0.27 row height)
+max cell displacement:    1.323 um ( 0.95 row height)
+std deviation:            0.241 um ( 0.17 row height)
+number of cell moved:       134 cells (out of 134 cells)
+
+Total 0 cells has large displacement (e.g. > 4.200 um or 3 row height)
+
+Information: Fast-Mode Legalization Done! (DPI-030)
+Completed Overlap Removal.
+1
+# 30 : distance between tap cells in um (same as lab)
+add_tap_cell_array -master TAP -distance 30 -pattern stagger_every_other_row
+-fill boundary row-
+-fill macro blockage row-
+-stagger-
+-boundary row double density-
+-macro blockage row double density-
+-skip fixed cells as macros-
+... Rectilinear Array Tap Insertion...
+Hierarchical update for new tap cells
+
+Initializing Data Structure ...
+  Reading technology information ...
+    Technology table contains 10 routable metal layers
+    This is considered as a 10-metal-layer design
+    Reading library information from DB ...
+  Reading netlist information from DB ...
+    134 placeable cells
+    0 cover cells
+    58 IO cells/pins
+    192 cell instances
+  Sorting cells, nets, pins ...
+    net pin threshold = 33
+  Reading misc information ...
+    array <unit> has 0 vertical and 14 horizontal rows
+    12 pre-routes for placement blockage/checking
+    270 pre-routes for map congestion calculation
+    Auto Set : first cut = vertical
+  Checking information read in ...
+    design style = Horizontal masters, Horizontal rows
+  Preprocessing design ...
+    processing macro cells (if any)
+    processing preroute blockages (if any)
+    processing hard placement blockages (if any)
+    processing soft placement blockages (if any)
+use base array...
+    Auto Set : first cut = vertical
+Total 17 array taps inserted successfully
+1
+derive_pg_connection -power_net VDD -ground_net VSS -power_pin VDD -ground_pin VSS
+Information: connected 17 power ports and 17 ground ports
+1
+save_mw_cel -as ${design}_3_power
+Information: Performing CEL netlist consistency check. (MWDC-118)
+Information: CEL consistency check PASSED. (MWDC-119)
+Information: Saved design named Transceiver_3_power. (UIG-5)
+1
+1
+icc_shell> start_gui
+icc_shell> Information: Visibility is turned ON for cells and cell contents because the task is set to Block Implementation (GUI-026)
+Preparing data for query................... 
+icc_shell> exit
+
+Memory usage for main task 233 Mbytes.
+Memory usage for this session 233 Mbytes.
+CPU usage for this session 28 seconds ( 0.01 hours ).
+
+Thank you...
+Exit IC Compiler!
